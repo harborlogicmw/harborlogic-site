@@ -1656,6 +1656,9 @@
       <span>Request Your Free Operations Audit</span>
       <span class="arrow">→</span>
     </a>
+    <p class="sub" style="font-size:15px;margin-top:18px;color:var(--bone-dim);max-width:46ch;">
+      Want help with one task you do every week? <a href="personal-ai-help.html" style="color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(59,201,183,0.4);padding-bottom:1px;">Explore Personal AI Help &rarr;</a>
+    </p>
       </div>
       <aside class="lede-sample" aria-label="Sample audit scorecard">
         <div class="lede-sample-label">Five System Gaps &middot; sample</div>
@@ -1938,16 +1941,17 @@
       </div>
       <div class="field">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@company.com">
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
       </div>
       <div class="field">
-        <label for="business">Business</label>
-        <input type="text" id="business" name="business" required autocomplete="organization" placeholder="Your business name and type">
+        <label for="business">Business <span style="text-transform:none;letter-spacing:0;opacity:0.6;">(optional)</span></label>
+        <input type="text" id="business" name="business" autocomplete="organization" placeholder="Your business name and type (optional)">
       </div>
       <div class="field">
         <label for="need">What do you need help with?</label>
         <select id="need" name="need">
           <option value="">Select one (optional)</option>
+          <option value="Personal AI Help (1:1)">One-on-one Personal AI Help</option>
           <option value="AI for a task">Making AI useful for a specific task</option>
           <option value="Workflow or report">Fixing one workflow, integration, or report</option>
           <option value="Whole operation">Organizing the whole operation</option>
