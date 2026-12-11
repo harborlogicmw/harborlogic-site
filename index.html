@@ -1614,6 +1614,7 @@
     <li><a href="#offer">How We Help</a></li>
     <li><a href="services.html">Services &amp; Pricing</a></li>
     <li><a href="workshops.html">Workshops</a></li>
+    <li><a href="personal-ai-help.html">Personal AI</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="blog/index.html">The Log</a></li>
     <li><a href="#contact" class="nav-cta">Free Audit</a></li>
@@ -1656,6 +1657,9 @@
       <span>Request Your Free Operations Audit</span>
       <span class="arrow">→</span>
     </a>
+    <p class="sub" style="font-size:15px;margin-top:18px;color:var(--bone-dim);max-width:46ch;">
+      Want help with one task you do every week? <a href="personal-ai-help.html" style="color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(59,201,183,0.4);padding-bottom:1px;">Explore Personal AI Help &rarr;</a>
+    </p>
       </div>
       <aside class="lede-sample" aria-label="Sample audit scorecard">
         <div class="lede-sample-label">Five System Gaps &middot; sample</div>
@@ -1798,6 +1802,19 @@
       <p class="service-desc">A separately scoped Build puts the system into the tools that fit your operation, with team training, handoff, and 30 days of support. Ongoing Partner support is optional.</p>
     </div>
   </div>
+  <div style="max-width:1280px;margin:28px auto 0;">
+    <div class="service-card sr" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+      <div>
+        <div class="service-step">For individuals &middot; One-on-One</div>
+        <h3 class="service-name" style="margin-bottom:6px;">Just one person, one recurring task?</h3>
+        <p class="service-desc" style="margin-bottom:0;max-width:62ch;">Bring one task you do every week and leave with a simpler way to do it. A 90-minute working session in the AI tool you already use, with live practice and a 1-week check-in.</p>
+      </div>
+      <a href="personal-ai-help.html" class="about-cta" style="margin-top:0;flex-shrink:0;">
+        <span>Explore Personal AI Help</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
   <div class="pricing-followup">
     <a href="services.html#pricing" class="about-cta">View Services &amp; Pricing</a>
   </div>
@@ -1938,16 +1955,17 @@
       </div>
       <div class="field">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@company.com">
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
       </div>
       <div class="field">
-        <label for="business">Business</label>
-        <input type="text" id="business" name="business" required autocomplete="organization" placeholder="Your business name and type">
+        <label for="business">Business <span style="text-transform:none;letter-spacing:0;opacity:0.6;">(optional)</span></label>
+        <input type="text" id="business" name="business" autocomplete="organization" placeholder="Your business name and type (optional)">
       </div>
       <div class="field">
         <label for="need">What do you need help with?</label>
         <select id="need" name="need">
           <option value="">Select one (optional)</option>
+          <option value="Personal AI Help (1:1)">One-on-one Personal AI Help</option>
           <option value="AI for a task">Making AI useful for a specific task</option>
           <option value="Workflow or report">Fixing one workflow, integration, or report</option>
           <option value="Whole operation">Organizing the whole operation</option>
