@@ -24,12 +24,32 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.harborlogic.cc/personal-ai-help.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Personal AI Help (One-on-One Setup)",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Harbor Logic",
+    "url": "https://www.harborlogic.cc/",
+    "founder": {
+      "@type": "Person",
+      "name": "Michael Wilson"
+    }
+  },
+  "areaServed": "Northern Michigan and remote",
+  "description": "A 90-minute one-on-one working session to set up one repeatable AI workflow in the client's own account, practice it together, and follow up with a 15-minute check-in a week later.",
+  "url": "https://www.harborlogic.cc/personal-ai-help.html"
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+
   :root {
     --ink-deep: #060a12;
     --ink: #0b111c;
@@ -1523,6 +1543,101 @@
     .contact-section .form-card { padding: 0; }
   }
   .editorial-note { margin-top: 32px; padding: 28px 0 0; border-top: 1px solid var(--bone-faint); }
+
+
+  /* Two-column hero card (matching index.html) */
+  .lede-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; align-items: start; }
+  .lede-sample {
+    margin-top: 32px;
+    background: var(--ink-raised);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+  .lede-sample-label { font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+  .lede-sample-rows { display: grid; gap: 10px; font-size: 14px; line-height: 1.45; }
+  .lede-sample-row { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+  .lede-sample-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .lede-sample-row .score { color: var(--teal); white-space: nowrap; }
+  .lede-sample-foot { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+  .lede-sample-kicker { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bone-muted); margin-bottom: 6px; }
+  .lede-sample-constraint { font-family: 'Fraunces', serif; font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+  .lede-sample-foot a { font-size: 13px; color: var(--teal); text-decoration: none; }
+  .lede-sample-foot a:hover, .lede-sample-foot a:focus-visible { text-decoration: underline; }
+  @media (min-width: 1000px) {
+    .lede-body { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); }
+    .lede-sample { margin-top: 24px; }
+  }
+
+  /* Interactive example tabs */
+  .example-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 28px 0 32px;
+  }
+  .example-tab {
+    appearance: none;
+    background: var(--ink-raised);
+    color: var(--bone-dim);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .example-tab:hover {
+    border-color: rgba(59, 201, 183, 0.45);
+    color: var(--bone);
+  }
+  .example-tab[aria-selected="true"] {
+    background: rgba(59, 201, 183, 0.14);
+    border-color: var(--teal);
+    color: var(--teal-soft);
+  }
+  .example-panel[hidden] { display: none; }
+  .example-disclaimer {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--bone-muted);
+    font-style: italic;
+  }
+
+  /* Plain-English FAQ grid */
+  .faq-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .faq-card {
+    background: var(--ink-raised);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 28px 30px;
+  }
+  .faq-q {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--bone);
+    margin-bottom: 12px;
+  }
+  .faq-a {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--bone-dim);
+  }
+  @media (max-width: 820px) {
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+
 </style><link rel="stylesheet" href="/site-accessibility.css?v=20260918">
 <noscript><style>
 @media (max-width: 880px) {
@@ -1535,6 +1650,10 @@
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
+<div class="atmosphere"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
 <div class="nav-overlay" id="navOverlay"></div>
 
 <nav class="navbar" id="navbar">
@@ -1546,6 +1665,7 @@
     <li><a href="index.html#offer">How We Help</a></li>
     <li><a href="services.html">Services &amp; Pricing</a></li>
     <li><a href="workshops.html">Workshops</a></li>
+    <li><a href="personal-ai-help.html" aria-current="page" style="color:var(--teal);">Personal AI</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="blog/index.html">The Log</a></li>
     <li><a href="index.html#contact" class="nav-cta">Free Audit</a></li>
@@ -1576,88 +1696,209 @@
       <em>simpler way to do it.</em>
     </h1>
 
-    <p class="sub">
-      A 90-minute working session in the AI tool you already use. We set up one repeatable workflow around your real work, practice it together until it feels natural, and check in a week later to tune anything that slowed you down.
-    </p>
+    <div class="lede-body">
+      <div class="lede-copy">
+        <p class="sub">
+          A 90-minute one-on-one working session in the AI tool you already use. We set up one repeatable workflow around your real work, practice it together until it feels natural, and check in a week later to tune anything that slowed you down.
+        </p>
 
-    <p style="font-family:'Fraunces',serif;font-size:18px;line-height:1.5;color:var(--bone);max-width:46ch;margin-top:22px;">
-      Built for individuals, solo operators, and everyday people who want practical help without learning technical jargon.
-    </p>
+        <p class="sub" style="font-size:16px;margin-top:14px;color:var(--bone);max-width:46ch;">
+          Built for individuals, solo operators, and everyday people who want practical help without learning technical jargon.
+        </p>
 
-    <a href="#inquire" class="hero-cta">
-      <span>Ask about pilot availability</span>
-      <span class="arrow">&rarr;</span>
-    </a>
+        <a href="#inquire" class="hero-cta">
+          <span>Ask about pilot availability</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+
+      <aside class="lede-sample" aria-label="90-minute session blueprint">
+        <div class="lede-sample-label">90-Minute Session &middot; How It Runs</div>
+        <div class="lede-sample-rows">
+          <div class="lede-sample-row"><span>First 20 min</span><span class="score">Your real workflow</span></div>
+          <div class="lede-sample-row"><span>Next 20 min</span><span class="score">Build &amp; tune together</span></div>
+          <div class="lede-sample-row"><span>Next 25 min</span><span class="score">Practice with edge cases</span></div>
+          <div class="lede-sample-row"><span>Last 25 min</span><span class="score">You run one solo</span></div>
+          <div class="lede-sample-row"><span>1 week later</span><span class="score">15-min check-in</span></div>
+        </div>
+        <div class="lede-sample-foot">
+          <div class="lede-sample-kicker">The bar for done</div>
+          <div class="lede-sample-constraint">You can open the tool, run your task, check the facts, and use the output on your own.</div>
+          <a href="#examples">See before &amp; after examples &darr;</a>
+        </div>
+      </aside>
+    </div>
 
     <div class="lede-rule"></div>
+
+    <div class="pillars">
+      <span>Your Account</span>
+      <span>Live Practice</span>
+      <span>1-Week Check-In</span>
+    </div>
 
   </section>
 
 </div>
 
-<!-- HOW THE SESSION WORKS -->
-<section class="services" id="how-it-works">
+<!-- INTERACTIVE BEFORE & AFTER EXAMPLES -->
+<section class="transformation" id="examples">
+  <div class="transformation-inner sr">
+    <div class="transformation-label">Illustrative Examples (Fictional)</div>
+    <h2 class="transformation-title">From rough notes to a <em>ready-to-check draft.</em></h2>
+
+    <div class="example-tabs" role="tablist" aria-label="Industry examples">
+      <button class="example-tab" role="tab" id="tab-realestate" aria-selected="true" aria-controls="panel-realestate" type="button">Real Estate</button>
+      <button class="example-tab" role="tab" id="tab-trades" aria-selected="false" aria-controls="panel-trades" type="button">Trades &amp; Field Work</button>
+      <button class="example-tab" role="tab" id="tab-solo" aria-selected="false" aria-controls="panel-solo" type="button">Everyday / Solo Work</button>
+    </div>
+
+    <div class="example-panel" role="tabpanel" id="panel-realestate" aria-labelledby="tab-realestate">
+      <div class="transformation-grid">
+        <div class="transformation-col before">
+          <div class="transformation-col-label">Before &middot; Rough Showing Notes</div>
+          <ul>
+            <li>&ldquo;Showed 412 Birch to Sarah &amp; Tom &mdash; loved the lake view and mudroom, worried about roof age, asked if HOA allows short-term rentals.&rdquo;</li>
+            <li>Follow-up waits until evening when details blur together</li>
+            <li>Easy to accidentally guess an answer you have not confirmed yet</li>
+            <li>Writing every follow-up text or email from scratch between showings</li>
+          </ul>
+        </div>
+        <div class="transformation-arrow">&rarr;</div>
+        <div class="transformation-col after">
+          <div class="transformation-col-label">After &middot; Buyer Draft + Private Review Check</div>
+          <ul>
+            <li>Warm, concise buyer follow-up written in your own voice</li>
+            <li>Separate agent-only checklist flagging &ldquo;confirm roof age&rdquo; and &ldquo;verify HOA rental rule&rdquo; so nothing gets guessed</li>
+            <li>Clear separation between what to copy and what is for your eyes only</li>
+            <li>You review, adjust a word if needed, and send it yourself</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-panel" role="tabpanel" id="panel-trades" aria-labelledby="tab-trades" hidden>
+      <div class="transformation-grid">
+        <div class="transformation-col before">
+          <div class="transformation-col-label">Before &middot; Truck-Cab Site Notes</div>
+          <ul>
+            <li>&ldquo;Deck railing on Elm St &mdash; 2 loose posts, 14 ft cedar top rail weathered, homeowner wants quote before Friday.&rdquo;</li>
+            <li>Notes sit in your phone until Sunday night when you are tired</li>
+            <li>Easy to leave out exclusions, material specs, or an unpriced item</li>
+            <li>Every estimate starts from a blank page</li>
+          </ul>
+        </div>
+        <div class="transformation-arrow">&rarr;</div>
+        <div class="transformation-col after">
+          <div class="transformation-col-label">After &middot; Structured Draft + Missing-Price Check</div>
+          <ul>
+            <li>Clean customer-ready estimate separating labor, materials, and scope</li>
+            <li>Clear exclusions listed upfront so expectations stay aligned</li>
+            <li>Private check flagging any unpriced item so totals stay open until you confirm</li>
+            <li>You check the numbers, tweak the wording, and send it yourself</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-panel" role="tabpanel" id="panel-solo" aria-labelledby="tab-solo" hidden>
+      <div class="transformation-grid">
+        <div class="transformation-col before">
+          <div class="transformation-col-label">Before &middot; Scattered Weekly Notes</div>
+          <ul>
+            <li>Half-written bullets across phone notes, emails, and sticky notes</li>
+            <li>Hard to turn messy updates into a clear summary for a client, board, or family project</li>
+            <li>Action items and open questions get buried in long paragraphs</li>
+            <li>Generic AI replies sound stiff and robotic</li>
+          </ul>
+        </div>
+        <div class="transformation-arrow">&rarr;</div>
+        <div class="transformation-col after">
+          <div class="transformation-col-label">After &middot; Clear 3-Part Update in Your Voice</div>
+          <ul>
+            <li>Short status summary: what moved forward, what is waiting, and what is next</li>
+            <li>Open decisions highlighted at the top so nothing stalls</li>
+            <li>Tuned to sound like you, not a corporate template</li>
+            <li>Ready to scan in 60 seconds and send when you approve</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="example-disclaimer">All examples above are fictional illustrations of how a single repeatable workflow works. Your session is built around the real recurring task you bring.</p>
+  </div>
+</section>
+
+<!-- WHAT YOU LEAVE WITH -->
+<section class="services" id="included" style="border-top: 1px solid var(--hairline);">
   <div class="services-header sr">
-    <div class="services-label">The Session</div>
+    <div class="services-label">What You Leave With</div>
     <h2 class="services-title">One task. Your account. <em>Your pace.</em></h2>
     <p class="expertise-subhead" style="max-width:66ch;">No workshop required and no new software stack to buy. We build inside your own AI account so you keep everything we make.</p>
   </div>
 
-  <div style="max-width:1280px;margin:0 auto;">
-    <div class="service-card sr">
-      <div class="service-step">90-minute one-on-one working session</div>
-      <div class="store-price" style="margin:6px 0 8px;"><span>Ask about pilot availability</span></div>
-      <p class="service-desc" style="margin-bottom:26px;">Scope and rate are confirmed before we book. Designed for non-technical people who want a reliable workflow they can actually use on their own the next day.</p>
+  <div class="services-grid">
+    <article class="service-card sr">
+      <div class="service-step">01 &middot; Built in your account</div>
+      <h3 class="service-name">A working setup you own.</h3>
+      <p class="service-desc">We configure one focused workflow directly inside the AI tool you already use. Nothing is locked behind a third-party app, and you keep full control of your account.</p>
+    </article>
+    <article class="service-card sr">
+      <div class="service-step">02 &middot; Plain-English guide</div>
+      <h3 class="service-name">Your four-step quick card.</h3>
+      <p class="service-desc">You leave with a short, plain-English reference card tailored to your exact task so you never have to remember prompts or guess what to type next.</p>
+    </article>
+    <article class="service-card sr">
+      <div class="service-step">03 &middot; Included follow-up</div>
+      <h3 class="service-name">A one-week check-in.</h3>
+      <p class="service-desc">About a week later, we spend 15 minutes reviewing how it worked in real life and tuning the wording or shortcut so it sticks.</p>
+    </article>
+  </div>
 
-      <div style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--bone-muted);margin-bottom:16px;">What is included</div>
-      <ul style="list-style:none;padding:0;margin:0 0 30px;font-family:'Fraunces',serif;font-size:17px;line-height:1.6;color:var(--bone-dim);">
-        <li style="padding-left:26px;position:relative;margin-bottom:10px;"><span style="position:absolute;left:0;color:var(--teal);">&mdash;</span>Setup of one focused workflow inside your own AI account</li>
-        <li style="padding-left:26px;position:relative;margin-bottom:10px;"><span style="position:absolute;left:0;color:var(--teal);">&mdash;</span>Guided practice using realistic examples until you can run it solo</li>
-        <li style="padding-left:26px;position:relative;margin-bottom:10px;"><span style="position:absolute;left:0;color:var(--teal);">&mdash;</span>A plain-English quick-reference card you can keep next to your screen</li>
-        <li style="padding-left:26px;position:relative;"><span style="position:absolute;left:0;color:var(--teal);">&mdash;</span>A 15-minute check-in about a week later to sharpen the wording or shortcut</li>
-      </ul>
-
-      <div style="display:flex;flex-wrap:wrap;row-gap:12px;padding-top:24px;border-top:1px solid var(--hairline);font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--bone-muted);">
-        <span style="white-space:nowrap;">90 minutes live<span style="color:var(--teal);padding:0 14px;">&middot;</span></span>
-        <span style="white-space:nowrap;">1-week check-in included<span style="color:var(--teal);padding:0 14px;">&middot;</span></span>
-        <span style="white-space:nowrap;">You review &amp; send every message</span>
+  <div style="max-width:1280px;margin:28px auto 0;">
+    <div class="service-card sr" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+      <div>
+        <div class="service-step">Pilot availability</div>
+        <h3 class="service-name" style="margin-bottom:6px;">90-minute session + 1-week check-in</h3>
+        <p class="service-desc" style="margin-bottom:0;max-width:62ch;">Scope and rate are confirmed before we book. Any paid AI subscription you choose is billed directly to your account. Email, calendar, and CRM integrations or multi-agent builds are scoped separately.</p>
       </div>
-      <p style="font-family:'Inter Tight',sans-serif;font-size:12px;letter-spacing:0.06em;color:var(--bone-muted);margin-top:16px;font-style:italic;">Any paid AI subscription you choose is billed directly to your account. Email, calendar, and CRM integrations or multi-agent builds are scoped separately.</p>
+      <a href="#inquire" class="hero-cta" style="margin-top:0;flex-shrink:0;">
+        <span>Ask about pilot availability</span>
+        <span class="arrow">&rarr;</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- FICTIONAL BEFORE & AFTER -->
-<section class="transformation" id="example">
-  <div class="transformation-inner sr">
-    <div class="transformation-label">Illustrative Example (Fictional)</div>
-    <h2 class="transformation-title">From rough notes to a <em>ready-to-check draft.</em></h2>
-    <div class="transformation-grid">
-      <div class="transformation-col before">
-        <div class="transformation-col-label">Before &middot; Rough Site Notes</div>
-        <ul>
-          <li>&ldquo;Checked deck railing on Elm St &mdash; 2 loose posts, 14 ft cedar top rail weathered, homeowner wants quote before Friday.&rdquo;</li>
-          <li>Notes sit in your phone until Sunday night when you are tired</li>
-          <li>Easy to forget exclusions, material notes, or an unpriced item</li>
-          <li>Every estimate starts from a blank page</li>
-        </ul>
-      </div>
-      <div class="transformation-arrow">&rarr;</div>
-      <div class="transformation-col after">
-        <div class="transformation-col-label">After &middot; Structured Draft + Review Check</div>
-        <ul>
-          <li>Clean customer-ready estimate separating labor, materials, and scope</li>
-          <li>Clear exclusions stated upfront so expectations stay aligned</li>
-          <li>Separate private checklist flagging any missing price so nothing gets guessed</li>
-          <li>You check the numbers, adjust the wording, and send it yourself</li>
-        </ul>
-      </div>
+<!-- PLAIN-ENGLISH FAQ -->
+<section class="services" id="faq" style="border-top: 1px solid var(--hairline);">
+  <div class="services-header sr">
+    <div class="services-label">Common Questions</div>
+    <h2 class="services-title">Straight answers. <em>No tech jargon.</em></h2>
+  </div>
+
+  <div class="faq-grid">
+    <div class="faq-card sr">
+      <h3 class="faq-q">Do I need to be technical?</h3>
+      <p class="faq-a">Not at all. I handle the setup while you watch, then we spend most of our time practicing the exact steps you will use on your own until it feels comfortable.</p>
+    </div>
+    <div class="faq-card sr">
+      <h3 class="faq-q">Will it send emails or texts without me?</h3>
+      <p class="faq-a">No. Your workflow drafts the message and flags any facts to double-check. You always review, edit, and decide when to send.</p>
+    </div>
+    <div class="faq-card sr">
+      <h3 class="faq-q">Do I have to buy new software?</h3>
+      <p class="faq-a">No. We work inside the AI account you already use (or one you choose). Any AI subscription stays in your own name so you are never tied to a middleman.</p>
+    </div>
+    <div class="faq-card sr">
+      <h3 class="faq-q">What about connecting my email, CRM, or multiple agents?</h3>
+      <p class="faq-a">We start with one reliable workflow first so you get immediate value without risk. Once that foundation works, deeper integrations or multi-agent setups can be scoped separately.</p>
     </div>
   </div>
 </section>
 
 <!-- THE APPROACH -->
-<section class="about" id="approach">
+<section class="about" id="approach" style="border-top: 1px solid var(--hairline);">
   <div class="about-inner">
     <div class="sr">
       <div class="about-label">How It Works</div>
@@ -1665,7 +1906,7 @@
     </div>
     <div class="about-body sr">
       <p>Most people do not need a complicated automation. They need one dependable workflow that matches how they already speak, work, and double-check facts. We build that foundation first so AI saves real time without creating new headaches.</p>
-      <p>Starting with one clear personal workflow is also the practical first step as personal AI tools get better at coordinating everyday work over time.</p>
+      <p>Starting with one clear personal workflow is also the practical first step as personal AI agents get better at coordinating everyday work over time.</p>
 
       <div class="editorial-note">
         <div style="font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:18px;">The working rhythm</div>
@@ -1750,6 +1991,30 @@
 </footer>
 
 <script>
+  // ── EXAMPLE TABS ──
+  const tabs = Array.from(document.querySelectorAll('.example-tab'));
+  const panels = Array.from(document.querySelectorAll('.example-panel'));
+
+  function activateTab(tab) {
+    tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+    panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        const next = tabs[(idx + 1) % tabs.length];
+        next.focus();
+        activateTab(next);
+      } else if (e.key === 'ArrowLeft') {
+        const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+        prev.focus();
+        activateTab(prev);
+      }
+    });
+  });
+
   // ── FORM HANDLER ──
   const form = document.getElementById('personalAiForm');
   const submitBtn = document.getElementById('submitBtn');
