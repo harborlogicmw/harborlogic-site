@@ -2091,7 +2091,11 @@
       retry.className = 'retry-btn';
       retry.textContent = 'Try again';
       retry.addEventListener('click', () => {
-        submitInquiry();
+        if (typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        } else if (form.reportValidity()) {
+          submitInquiry();
+        }
       });
       status.appendChild(retry);
       const fallback = document.createElement('span');

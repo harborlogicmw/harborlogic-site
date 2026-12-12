@@ -2108,7 +2108,13 @@
       retry.type = 'button';
       retry.className = 'retry-btn';
       retry.textContent = 'Try again';
-      retry.addEventListener('click', () => { submitAuditForm(); });
+      retry.addEventListener('click', () => {
+        if (typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        } else if (form.reportValidity()) {
+          submitAuditForm();
+        }
+      });
       status.appendChild(retry);
       const fallback = document.createElement('span');
       fallback.textContent = ' or email info@harborlogic.cc.';
