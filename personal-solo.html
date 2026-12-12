@@ -11,36 +11,42 @@
   gtag('config', 'G-H0LTB0KNQL');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personal AI Help — One-on-One Setup | Harbor Logic</title>
-<meta name="description" content="Bring one task you do every week and leave with a simpler way to do it. A 90-minute one-on-one working session in the AI tool you already use, with practice and a short check-in a week later.">
+<title>Personal &amp; Solo Business Systems | Harbor Logic</title>
+<meta name="description" content="Plan your week, follow up with customers or organize recurring tasks. Get one-on-one help building a system in tools you already use, with or without AI.">
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<meta property="og:title" content="Personal AI Help — One-on-One Setup | Harbor Logic">
-<meta property="og:description" content="Bring one task you do every week. Leave with a simpler way to do it. Practical 90-minute one-on-one AI setup in Northern Michigan and remotely.">
+<meta property="og:title" content="Personal &amp; Solo Business Systems | Harbor Logic">
+<meta property="og:description" content="Plan your week, follow up with customers or organize recurring tasks. Get one-on-one help building a system in tools you already use, with or without AI.">
 <meta property="og:image" content="https://www.harborlogic.cc/og-image.png">
-<meta property="og:url" content="https://www.harborlogic.cc/personal-ai-help.html">
+<meta property="og:url" content="https://www.harborlogic.cc/personal-solo.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://www.harborlogic.cc/personal-ai-help.html">
+<link rel="canonical" href="https://www.harborlogic.cc/personal-solo.html">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Personal AI Help (One-on-One Setup)",
+  "name": "Personal & Solo Business Systems",
+  "serviceType": "One-on-one personal and solo business systems setup",
+  "url": "https://www.harborlogic.cc/personal-solo.html",
+  "description": "One-on-one help organizing a recurring task, weekly schedule, customer follow-up tracker, or practical AI workflow in the tools you already use.",
   "provider": {
     "@type": "ProfessionalService",
     "name": "Harbor Logic",
     "url": "https://www.harborlogic.cc/",
+    "email": "info@harborlogic.cc",
+    "telephone": "+1-231-287-5243",
     "founder": {
       "@type": "Person",
       "name": "Michael Wilson"
     }
   },
-  "areaServed": "Northern Michigan and remote",
-  "description": "A 90-minute one-on-one working session to set up one repeatable AI workflow in the client's own account, practice it together, and follow up with a 15-minute check-in a week later.",
-  "url": "https://www.harborlogic.cc/personal-ai-help.html"
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Northern Michigan"
+  }
 }
 </script>
 
@@ -49,7 +55,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-
   :root {
     --ink-deep: #060a12;
     --ink: #0b111c;
@@ -532,6 +537,7 @@
   }
 
   .field input,
+  .field select,
   .field textarea {
     width: 100%;
     background: rgba(6, 10, 18, 0.4);
@@ -546,11 +552,13 @@
   }
 
   .field input:hover,
+  .field select:hover,
   .field textarea:hover {
     border-color: rgba(230, 226, 213, 0.15);
   }
 
   .field input:focus,
+  .field select:focus,
   .field textarea:focus {
     outline: none;
     border-color: rgba(59, 201, 183, 0.4);
@@ -873,9 +881,13 @@
     max-width: 1280px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 420px));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
   }
+  @media (min-width: 881px) and (max-width: 1100px) {
+    .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  #contact .form-note { font-size: 16px; line-height: 1.6; color: var(--bone-dim); margin-bottom: 16px; }
 
   .store-price {
     font-family: 'Inter Tight', sans-serif;
@@ -1544,108 +1556,179 @@
   }
   .editorial-note { margin-top: 32px; padding: 28px 0 0; border-top: 1px solid var(--bone-faint); }
 
-
-  /* Two-column hero card (matching index.html) */
+  /* Hero: copy on the left, sample scorecard on the right (desktop only) */
   .lede-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; align-items: start; }
-  .lede-sample {
-    margin-top: 32px;
-    background: var(--ink-raised);
-    border: 1px solid var(--hairline);
-    border-radius: 12px;
-    padding: 24px 26px;
-  }
-  .lede-sample-label { font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
-  .lede-sample-rows { display: grid; gap: 10px; font-size: 14px; line-height: 1.45; }
-  .lede-sample-row { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
-  .lede-sample-row:last-child { border-bottom: 0; padding-bottom: 0; }
-  .lede-sample-row .score { color: var(--teal); white-space: nowrap; }
-  .lede-sample-foot { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hairline); }
-  .lede-sample-kicker { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bone-muted); margin-bottom: 6px; }
-  .lede-sample-constraint { font-family: 'Fraunces', serif; font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
-  .lede-sample-foot a { font-size: 13px; color: var(--teal); text-decoration: none; }
-  .lede-sample-foot a:hover, .lede-sample-foot a:focus-visible { text-decoration: underline; }
+  .lede-sample { display: none; }
   @media (min-width: 1000px) {
     .lede-body { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); }
-    .lede-sample { margin-top: 24px; }
+    .lede-sample { display: block; margin-top: 44px; animation: reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both; background: var(--ink-raised); border: 1px solid var(--hairline); border-radius: 12px; padding: 24px 26px; }
+    .lede-sample-label { font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+    .lede-sample-rows { display: grid; gap: 10px; font-size: 14px; line-height: 1.45; }
+    .lede-sample-row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+    .lede-sample-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .lede-sample-row .score { color: var(--teal); }
+    .lede-sample-foot { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+    .lede-sample-kicker { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bone-muted); margin-bottom: 6px; }
+    .lede-sample-constraint { font-family: 'Fraunces', serif; font-size: 17px; line-height: 1.4; margin-bottom: 14px; }
+    .lede-sample-foot a { font-size: 13px; color: var(--teal); text-decoration: none; }
+    .lede-sample-foot a:hover, .lede-sample-foot a:focus-visible { text-decoration: underline; }
+    /* The hero already shows the scores at this width; the lower card keeps the constraint and quick wins. */
+    .outcome-scores, .outcome-scores-label { display: none !important; }
+    .outcome-rest { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
   }
 
-  /* Interactive example tabs */
-  .example-tabs {
+  /* Personal & Solo page extensions */
+  .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 28px 0 32px;
+    align-items: center;
+    gap: 18px 24px;
+    margin-top: 32px;
   }
-  .example-tab {
-    appearance: none;
-    background: var(--ink-raised);
-    color: var(--bone-dim);
-    border: 1px solid var(--hairline);
-    border-radius: 999px;
-    padding: 10px 18px;
+  .hero-actions .hero-cta { margin-top: 0; }
+  .hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--bone);
+    text-decoration: none;
     font-family: 'Inter Tight', sans-serif;
     font-size: 13px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    padding: 14px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--bone-faint);
+    transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
   }
-  .example-tab:hover {
-    border-color: rgba(59, 201, 183, 0.45);
-    color: var(--bone);
-  }
-  .example-tab[aria-selected="true"] {
-    background: rgba(59, 201, 183, 0.14);
-    border-color: var(--teal);
+  .hero-secondary:hover, .hero-secondary:focus-visible {
+    border-color: rgba(59, 201, 183, 0.55);
     color: var(--teal-soft);
+    transform: translateY(-1px);
   }
-  .example-panel[hidden] { display: none; }
-  .example-disclaimer {
-    margin-top: 20px;
-    font-size: 13px;
+  .pilot-note {
+    margin-top: 22px;
+    font-size: 14px;
     color: var(--bone-muted);
-    font-style: italic;
+    max-width: 58ch;
   }
-
-  /* Plain-English FAQ grid */
-  .faq-grid {
+  .pilot-note strong { color: var(--teal-soft); font-weight: 500; }
+  .system-band {
     max-width: 1280px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    padding: 88px 48px;
+    border-top: 1px solid var(--hairline);
   }
-  .faq-card {
+  .system-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .system-card {
     background: var(--ink-raised);
     border: 1px solid var(--hairline);
     border-radius: 12px;
     padding: 28px 30px;
   }
-  .faq-q {
+  .system-card-label {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .system-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    color: var(--bone-dim);
+    font-size: 15px;
+  }
+  .system-list li {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .system-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .system-tag {
+    color: var(--teal-soft);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .example-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .example-box {
+    background: var(--ink-raised);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 26px 28px;
+  }
+  .example-box h3 {
     font-family: 'Fraunces', serif;
-    font-size: 20px;
     font-weight: 400;
-    line-height: 1.35;
+    font-size: 19px;
     color: var(--bone);
     margin-bottom: 12px;
   }
-  .faq-a {
-    font-size: 15px;
+  .example-draft {
+    font-size: 14px;
     line-height: 1.65;
     color: var(--bone-dim);
+    background: rgba(6, 10, 18, 0.55);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 16px 18px;
   }
-  @media (max-width: 820px) {
-    .faq-grid { grid-template-columns: 1fr; }
+  .example-checklist {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--bone-dim);
+    font-size: 14px;
+    display: grid;
+    gap: 10px;
   }
-
-</style><link rel="stylesheet" href="/site-accessibility.css?v=20260918">
-<noscript><style>
-@media (max-width: 880px) {
-  .navbar { position: relative; height: auto; flex-wrap: wrap; padding-top: 16px; }
-  .nav-links { position: static; visibility: visible; transform: none; width: 100%; height: auto; padding: 24px 0; background: transparent; border: 0; }
-  .nav-toggle, .nav-spacer { display: none; }
-}
-</style></noscript>
+  .field-hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--bone-muted);
+    line-height: 1.45;
+  }
+  .field.is-hidden { display: none; }
+  .retry-btn {
+    margin-left: 12px;
+    background: transparent;
+    color: var(--teal-soft);
+    border: 1px solid rgba(59, 201, 183, 0.45);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .retry-btn:hover, .retry-btn:focus-visible {
+    border-color: var(--teal);
+    background: rgba(59, 201, 183, 0.1);
+  }
+  @media (max-width: 880px) {
+    .system-band { padding: 64px 24px; }
+    .system-split, .example-pair { grid-template-columns: 1fr; gap: 28px; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .hero-actions .hero-cta, .hero-secondary { justify-content: center; }
+  }
+</style>
+<link rel="stylesheet" href="/site-accessibility.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1662,13 +1745,12 @@
     <span class="nav-wordmark">Harbor Logic</span>
   </a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="index.html#offer">How We Help</a></li>
+    <li><a href="index.html#who-we-help">Who We Help</a></li>
     <li><a href="services.html">Services &amp; Pricing</a></li>
     <li><a href="workshops.html">Workshops</a></li>
-    <li><a href="personal-ai-help.html" aria-current="page" style="color:var(--teal);">Personal AI</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="blog/index.html">The Log</a></li>
-    <li><a href="index.html#contact" class="nav-cta">Free Audit</a></li>
+    <li><a href="index.html#who-we-help" class="nav-cta">Let&rsquo;s Talk</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
     <span></span>
@@ -1685,286 +1767,219 @@
 
 <main id="main-content" tabindex="-1">
 <div class="container">
-
   <section class="lede">
-
-    <div class="services-label" style="margin-bottom:28px;">Personal AI Help &middot; One-on-One</div>
-
+    <div class="services-label" style="margin-bottom:24px;">Personal &amp; Solo Systems</div>
     <h1>
-      Bring one task you do<br>
-      every week. Leave with a<br>
-      <em>simpler way to do it.</em>
+      Bring one task<br>
+      you&rsquo;d like <em>to simplify.</em>
     </h1>
-
-    <div class="lede-body">
-      <div class="lede-copy">
-        <p class="sub">
-          A 90-minute one-on-one working session in the AI tool you already use. We set up one repeatable workflow around your real work, practice it together until it feels natural, and check in a week later to tune anything that slowed you down.
-        </p>
-
-        <p class="sub" style="font-size:16px;margin-top:14px;color:var(--bone);max-width:46ch;">
-          Built for individuals, solo operators, and everyday people who want practical help without learning technical jargon.
-        </p>
-
-        <a href="#inquire" class="hero-cta">
-          <span>Ask about pilot availability</span>
-          <span class="arrow">&rarr;</span>
-        </a>
-      </div>
-
-      <aside class="lede-sample" aria-label="90-minute session blueprint">
-        <div class="lede-sample-label">90-Minute Session &middot; How It Runs</div>
-        <div class="lede-sample-rows">
-          <div class="lede-sample-row"><span>First 20 min</span><span class="score">Your real workflow</span></div>
-          <div class="lede-sample-row"><span>Next 20 min</span><span class="score">Build &amp; tune together</span></div>
-          <div class="lede-sample-row"><span>Next 25 min</span><span class="score">Practice with edge cases</span></div>
-          <div class="lede-sample-row"><span>Last 25 min</span><span class="score">You run one solo</span></div>
-          <div class="lede-sample-row"><span>1 week later</span><span class="score">15-min check-in</span></div>
-        </div>
-        <div class="lede-sample-foot">
-          <div class="lede-sample-kicker">The bar for done</div>
-          <div class="lede-sample-constraint">You can open the tool, run your task, check the facts, and use the output on your own.</div>
-          <a href="#examples">See before &amp; after examples &darr;</a>
-        </div>
-      </aside>
+    <p class="sub">
+      You don&rsquo;t need employees, a business name or an AI subscription. Bring something you do often that takes more effort than it should. We&rsquo;ll work through it together, set it up in your own tools and make sure you can use it on your own.
+    </p>
+    <div class="hero-actions">
+      <a href="#inquire" class="hero-cta">
+        <span>Tell me what you&rsquo;d like to make easier</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a href="#personal" class="hero-secondary">
+        <span>See examples</span>
+        <span class="arrow">&darr;</span>
+      </a>
     </div>
+    <p class="pilot-note"><strong>Ask about pilot availability.</strong> I&rsquo;ll confirm the scope, session price and any software costs before you book.</p>
 
     <div class="lede-rule"></div>
 
     <div class="pillars">
-      <span>Your Account</span>
-      <span>Live Practice</span>
-      <span>1-Week Check-In</span>
+      <span>Personal Systems</span>
+      <span>Solo Business</span>
+      <span>Optional AI</span>
     </div>
-
   </section>
-
 </div>
 
-<!-- INTERACTIVE BEFORE & AFTER EXAMPLES -->
-<section class="transformation" id="examples">
-  <div class="transformation-inner sr">
-    <div class="transformation-label">Illustrative Examples (Fictional)</div>
-    <h2 class="transformation-title">From rough notes to a <em>ready-to-check draft.</em></h2>
-
-    <div class="example-tabs" role="tablist" aria-label="Industry examples">
-      <button class="example-tab" role="tab" id="tab-realestate" aria-selected="true" aria-controls="panel-realestate" type="button">Real Estate</button>
-      <button class="example-tab" role="tab" id="tab-trades" aria-selected="false" aria-controls="panel-trades" type="button">Trades &amp; Field Work</button>
-      <button class="example-tab" role="tab" id="tab-solo" aria-selected="false" aria-controls="panel-solo" type="button">Everyday / Solo Work</button>
-    </div>
-
-    <div class="example-panel" role="tabpanel" id="panel-realestate" aria-labelledby="tab-realestate">
-      <div class="transformation-grid">
-        <div class="transformation-col before">
-          <div class="transformation-col-label">Before &middot; Rough Showing Notes</div>
-          <ul>
-            <li>&ldquo;Showed 412 Birch to Sarah &amp; Tom &mdash; loved the lake view and mudroom, worried about roof age, asked if HOA allows short-term rentals.&rdquo;</li>
-            <li>Follow-up waits until evening when details blur together</li>
-            <li>Easy to accidentally guess an answer you have not confirmed yet</li>
-            <li>Writing every follow-up text or email from scratch between showings</li>
-          </ul>
-        </div>
-        <div class="transformation-arrow">&rarr;</div>
-        <div class="transformation-col after">
-          <div class="transformation-col-label">After &middot; Buyer Draft + Private Review Check</div>
-          <ul>
-            <li>Warm, concise buyer follow-up written in your own voice</li>
-            <li>Separate agent-only checklist flagging &ldquo;confirm roof age&rdquo; and &ldquo;verify HOA rental rule&rdquo; so nothing gets guessed</li>
-            <li>Clear separation between what to copy and what is for your eyes only</li>
-            <li>You review, adjust a word if needed, and send it yourself</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="example-panel" role="tabpanel" id="panel-trades" aria-labelledby="tab-trades" hidden>
-      <div class="transformation-grid">
-        <div class="transformation-col before">
-          <div class="transformation-col-label">Before &middot; Truck-Cab Site Notes</div>
-          <ul>
-            <li>&ldquo;Deck railing on Elm St &mdash; 2 loose posts, 14 ft cedar top rail weathered, homeowner wants quote before Friday.&rdquo;</li>
-            <li>Notes sit in your phone until Sunday night when you are tired</li>
-            <li>Easy to leave out exclusions, material specs, or an unpriced item</li>
-            <li>Every estimate starts from a blank page</li>
-          </ul>
-        </div>
-        <div class="transformation-arrow">&rarr;</div>
-        <div class="transformation-col after">
-          <div class="transformation-col-label">After &middot; Structured Draft + Missing-Price Check</div>
-          <ul>
-            <li>Clean customer-ready estimate separating labor, materials, and scope</li>
-            <li>Clear exclusions listed upfront so expectations stay aligned</li>
-            <li>Private check flagging any unpriced item so totals stay open until you confirm</li>
-            <li>You check the numbers, tweak the wording, and send it yourself</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="example-panel" role="tabpanel" id="panel-solo" aria-labelledby="tab-solo" hidden>
-      <div class="transformation-grid">
-        <div class="transformation-col before">
-          <div class="transformation-col-label">Before &middot; Scattered Weekly Notes</div>
-          <ul>
-            <li>Half-written bullets across phone notes, emails, and sticky notes</li>
-            <li>Hard to turn messy updates into a clear summary for a client, board, or family project</li>
-            <li>Action items and open questions get buried in long paragraphs</li>
-            <li>Generic AI replies sound stiff and robotic</li>
-          </ul>
-        </div>
-        <div class="transformation-arrow">&rarr;</div>
-        <div class="transformation-col after">
-          <div class="transformation-col-label">After &middot; Clear 3-Part Update in Your Voice</div>
-          <ul>
-            <li>Short status summary: what moved forward, what is waiting, and what is next</li>
-            <li>Open decisions highlighted at the top so nothing stalls</li>
-            <li>Tuned to sound like you, not a corporate template</li>
-            <li>Ready to scan in 60 seconds and send when you approve</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <p class="example-disclaimer">All examples above are fictional illustrations of how a single repeatable workflow works. Your session is built around the real recurring task you bring.</p>
-  </div>
-</section>
-
-<!-- WHAT YOU LEAVE WITH -->
-<section class="services" id="included" style="border-top: 1px solid var(--hairline);">
-  <div class="services-header sr">
-    <div class="services-label">What You Leave With</div>
-    <h2 class="services-title">One task. Your account. <em>Your pace.</em></h2>
-    <p class="expertise-subhead" style="max-width:66ch;">No workshop required and no new software stack to buy. We build inside your own AI account so you keep everything we make.</p>
-  </div>
-
-  <div class="services-grid">
-    <article class="service-card sr">
-      <div class="service-step">01 &middot; Built in your account</div>
-      <h3 class="service-name">A working setup you own.</h3>
-      <p class="service-desc">We configure one focused workflow directly inside the AI tool you already use. Nothing is locked behind a third-party app, and you keep full control of your account.</p>
-    </article>
-    <article class="service-card sr">
-      <div class="service-step">02 &middot; Plain-English guide</div>
-      <h3 class="service-name">Your four-step quick card.</h3>
-      <p class="service-desc">You leave with a short, plain-English reference card tailored to your exact task so you never have to remember prompts or guess what to type next.</p>
-    </article>
-    <article class="service-card sr">
-      <div class="service-step">03 &middot; Included follow-up</div>
-      <h3 class="service-name">A one-week check-in.</h3>
-      <p class="service-desc">About a week later, we spend 15 minutes reviewing how it worked in real life and tuning the wording or shortcut so it sticks.</p>
-    </article>
-  </div>
-
-  <div style="max-width:1280px;margin:28px auto 0;">
-    <div class="service-card sr" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
-      <div>
-        <div class="service-step">Pilot availability</div>
-        <h3 class="service-name" style="margin-bottom:6px;">90-minute session + 1-week check-in</h3>
-        <p class="service-desc" style="margin-bottom:0;max-width:62ch;">Scope and rate are confirmed before we book. Any paid AI subscription you choose is billed directly to your account. Email, calendar, and CRM integrations or multi-agent builds are scoped separately.</p>
-      </div>
-      <a href="#inquire" class="hero-cta" style="margin-top:0;flex-shrink:0;">
-        <span>Ask about pilot availability</span>
-        <span class="arrow">&rarr;</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- PLAIN-ENGLISH FAQ -->
-<section class="services" id="faq" style="border-top: 1px solid var(--hairline);">
-  <div class="services-header sr">
-    <div class="services-label">Common Questions</div>
-    <h2 class="services-title">Straight answers. <em>No tech jargon.</em></h2>
-  </div>
-
-  <div class="faq-grid">
-    <div class="faq-card sr">
-      <h3 class="faq-q">Do I need to be technical?</h3>
-      <p class="faq-a">Not at all. I handle the setup while you watch, then we spend most of our time practicing the exact steps you will use on your own until it feels comfortable.</p>
-    </div>
-    <div class="faq-card sr">
-      <h3 class="faq-q">Will it send emails or texts without me?</h3>
-      <p class="faq-a">No. Your workflow drafts the message and flags any facts to double-check. You always review, edit, and decide when to send.</p>
-    </div>
-    <div class="faq-card sr">
-      <h3 class="faq-q">Do I have to buy new software?</h3>
-      <p class="faq-a">No. We work inside the AI account you already use (or one you choose). Any AI subscription stays in your own name so you are never tied to a middleman.</p>
-    </div>
-    <div class="faq-card sr">
-      <h3 class="faq-q">What about connecting my email, CRM, or multiple agents?</h3>
-      <p class="faq-a">We start with one reliable workflow first so you get immediate value without risk. Once that foundation works, deeper integrations or multi-agent setups can be scoped separately.</p>
-    </div>
-  </div>
-</section>
-
-<!-- THE APPROACH -->
-<section class="about" id="approach" style="border-top: 1px solid var(--hairline);">
-  <div class="about-inner">
+<!-- PERSONAL SYSTEMS -->
+<section class="system-band" id="personal" aria-labelledby="personal-title">
+  <div class="system-split">
     <div class="sr">
-      <div class="about-label">How It Works</div>
-      <h2 class="about-title">Simple today.<br><em>Ready for what&rsquo;s next.</em></h2>
-    </div>
-    <div class="about-body sr">
-      <p>Most people do not need a complicated automation. They need one dependable workflow that matches how they already speak, work, and double-check facts. We build that foundation first so AI saves real time without creating new headaches.</p>
-      <p>Starting with one clear personal workflow is also the practical first step as personal AI agents get better at coordinating everyday work over time.</p>
-
-      <div class="editorial-note">
-        <div style="font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:18px;">The working rhythm</div>
-        <div style="display:flex;flex-wrap:wrap;row-gap:10px;font-family:'Inter Tight',sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone-dim);">
-          <span style="white-space:nowrap;">Input<span style="color:var(--teal);padding:0 12px;">&rarr;</span></span>
-          <span style="white-space:nowrap;">Context<span style="color:var(--teal);padding:0 12px;">&rarr;</span></span>
-          <span style="white-space:nowrap;">Instruction<span style="color:var(--teal);padding:0 12px;">&rarr;</span></span>
-          <span style="white-space:nowrap;">Output<span style="color:var(--teal);padding:0 12px;">&rarr;</span></span>
-          <span style="white-space:nowrap;">Review<span style="color:var(--teal);padding:0 12px;">&rarr;</span></span>
-          <span style="white-space:nowrap;">Repeat</span>
-        </div>
+      <div class="services-label">Personal systems</div>
+      <h2 class="services-title" id="personal-title">One view of your week, <em>without juggling four apps.</em></h2>
+      <p class="expertise-subhead">Maybe you&rsquo;re working full time and going back to school. Your class deadlines are in one app, your shifts are in another and your study time is wherever you can squeeze it in.</p>
+      <p class="expertise-subhead">We&rsquo;ll put the week in one view, choose study blocks that fit and set a reminder to review what&rsquo;s coming up. If a shift changes, you&rsquo;ll know where to move the work.</p>
+      <div style="margin-top:28px;">
+        <a href="#inquire" class="about-cta" data-select-help="Personal systems">
+          <span>Ask about personal systems</span>
+          <span class="arrow">&rarr;</span>
+        </a>
       </div>
+    </div>
+    <aside class="system-card sr" aria-label="Illustrative personal weekly view example">
+      <div class="system-card-label">Illustrative example &middot; Weekly view</div>
+      <ul class="system-list">
+        <li><span>Work shifts &amp; appointments</span><span class="system-tag">One calendar</span></li>
+        <li><span>Class deadlines &amp; errands</span><span class="system-tag">Next 7 days</span></li>
+        <li><span>Protected study blocks</span><span class="system-tag">Easy to move</span></li>
+        <li><span>Sunday 15-minute check-in</span><span class="system-tag">Reminder set</span></li>
+      </ul>
+      <p class="field-hint" style="margin-top:16px;">Illustrative example only &mdash; built in the calendar, notes, or checklist tool you already use.</p>
+    </aside>
+  </div>
+</section>
 
-      <p class="about-closer" style="margin-top:28px;">Need help across a whole team? <em>Start with a free audit.</em></p>
-      <a href="services.html" class="about-cta">
-        <span>See business services &amp; pricing</span>
-        <span class="arrow">&rarr;</span>
-      </a>
+<!-- SOLO BUSINESS SYSTEMS -->
+<section class="system-band" id="solo" aria-labelledby="solo-title">
+  <div class="system-split">
+    <div class="sr">
+      <div class="services-label">Solo business systems</div>
+      <h2 class="services-title" id="solo-title">Know who needs a call today <em>and what&rsquo;s ready to book.</em></h2>
+      <p class="expertise-subhead">You sent three estimates last week. One customer replied by text, another asked for a change and the third hasn&rsquo;t answered. Who needs a call today?</p>
+      <p class="expertise-subhead">We&rsquo;ll set up a simple tracker with the customer, estimate date, next step and follow-up date. Open it each morning to see who needs a reply. Mark a job booked and it drops off the follow-up list.</p>
+      <div style="margin-top:28px;">
+        <a href="#inquire" class="about-cta" data-select-help="Solo business systems">
+          <span>Ask about solo business systems</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+    <aside class="system-card sr" aria-label="Illustrative solo estimate tracker example">
+      <div class="system-card-label">Illustrative example &middot; Morning follow-up list</div>
+      <ul class="system-list">
+        <li><span>Estimate A &middot; Sent Tue &middot; Replied by text</span><span class="system-tag">Call today</span></li>
+        <li><span>Estimate B &middot; Sent Wed &middot; Asked for change</span><span class="system-tag">Send revision</span></li>
+        <li><span>Estimate C &middot; Sent Thu &middot; No reply yet</span><span class="system-tag">Check in Fri</span></li>
+        <li><span>Job D &middot; Approved &amp; scheduled</span><span class="system-tag">Off list</span></li>
+      </ul>
+      <p class="field-hint" style="margin-top:16px;">Illustrative example only &mdash; no real customer names or outside software required.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- WHERE DOES AI FIT -->
+<section class="system-band" id="ai-fit" aria-labelledby="ai-fit-title">
+  <div class="services-header sr" style="margin-bottom:28px;">
+    <div class="services-label">Where does AI fit?</div>
+    <h2 class="services-title" id="ai-fit-title">Works on its own. <em>Add AI only where it saves time.</em></h2>
+    <p class="expertise-subhead" style="max-width:68ch;">The tracker works on its own. If writing replies takes too long, we can also set up AI to draft a follow-up from your notes. You check the details and decide what to send.</p>
+    <p class="expertise-subhead" style="max-width:68ch;">Already know you want to set up AI to help with one recurring task? We can set it up in your own account, agree on what it can use and test it together on two everyday tasks.</p>
+  </div>
+
+  <div class="example-pair sr">
+    <div class="example-box">
+      <div class="system-card-label">Illustrative example &middot; AI follow-up draft</div>
+      <h3>Draft ready for your review</h3>
+      <div class="example-draft">
+        Hi there &mdash; thanks again for reaching out about the porch stair repair. I updated the estimate to include the handrail option we talked about. Let me know if you&rsquo;d like to lock in a spot on the schedule for next week, or if you have any questions on the numbers.
+      </div>
+      <p class="field-hint">Generated from rough bullet notes. Nothing is sent automatically &mdash; you read, edit, and copy it into your own text or email.</p>
+    </div>
+    <div class="example-box">
+      <div class="system-card-label">Separate private check &middot; Never sent to customer</div>
+      <h3>Quick verification checklist</h3>
+      <ul class="example-checklist">
+        <li>Confirm the customer&rsquo;s name and exact job scope before pasting.</li>
+        <li>Double-check any price, date, or timeline against your estimate.</li>
+        <li>Verify no missing detail was guessed from rough notes.</li>
+      </ul>
+      <div style="margin-top:22px;">
+        <a href="#inquire" class="about-cta" data-select-help="Personal AI setup">
+          <span>Ask about personal AI setup</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- INQUIRY FORM -->
-<section class="contact-section" id="inquire">
-  <div class="form-card sr">
-    <div class="form-label">Personal AI Help</div>
-    <h2 class="form-title">Ask about<br><em>pilot availability.</em></h2>
-    <p class="form-note">Share one recurring task you would like to make easier. I&rsquo;ll follow up with pilot availability and confirm scope and rate before we schedule anything. Prefer email? <a href="mailto:info@harborlogic.cc" style="color:var(--teal);">info@harborlogic.cc</a> or call <a href="tel:+12312875243" style="color:var(--teal);">(231) 287-5243</a>.</p>
+<!-- WHAT YOU'LL TAKE HOME -->
+<section class="services" id="take-home" style="border-top:1px solid var(--hairline);" aria-labelledby="take-home-title">
+  <div class="services-header sr">
+    <div class="services-label">What you&rsquo;ll take home</div>
+    <h2 class="services-title" id="take-home-title">A working setup you can <em>use on a busy day.</em></h2>
+    <p class="expertise-subhead" style="max-width:68ch;">For a hands-on setup, you&rsquo;ll leave with a working system, a chance to practice and a short guide for next time. Ask about pilot availability &mdash; I&rsquo;ll confirm the scope, session price and any software costs before you book.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card sr">
+      <div class="service-step">01 &middot; Built in your tools</div>
+      <h3 class="service-name">One working system</h3>
+      <p class="service-desc">Set up inside the calendar, spreadsheet, notes, or AI account you already own &mdash; no new subscriptions forced on you.</p>
+    </div>
+    <div class="service-card sr">
+      <div class="service-step">02 &middot; Tested together</div>
+      <h3 class="service-name">Hands-on practice</h3>
+      <p class="service-desc">We run through real or practice examples together so you know how it behaves when a week changes or details are missing.</p>
+    </div>
+    <div class="service-card sr">
+      <div class="service-step">03 &middot; Plain-English notes</div>
+      <h3 class="service-name">A short guide for next time</h3>
+      <p class="service-desc">A concise step-by-step sheet you can open on a busy morning without having to remember what we did.</p>
+    </div>
+  </div>
+  <div class="pricing-followup">
+    <a href="#inquire" class="about-cta">
+      <span>Tell me what you&rsquo;d like to make easier</span>
+      <span class="arrow">&rarr;</span>
+    </a>
+  </div>
+</section>
 
-    <form id="personalAiForm" action="https://formspree.io/f/mykljkjo" method="POST">
-      <input type="hidden" name="_subject" value="Personal AI Help inquiry — harborlogic.cc">
+<!-- ONE-ON-ONE INQUIRY FORM -->
+<section class="contact-section" id="inquire" aria-labelledby="inquire-title">
+  <div class="form-card sr">
+    <div class="form-label">One-on-One Inquiry &middot; Ask About Pilot Availability</div>
+    <h2 class="form-title" id="inquire-title">What would you like<br><em>to make easier?</em></h2>
+    <p class="form-note">Share one task or routine you want to simplify. I&rsquo;ll reply with a suggested starting point and confirm the session price and any software costs before you book.</p>
+
+    <p class="contact-help">Looking for a business team audit instead? <a href="index.html#contact">Request a free Operations Audit &rarr;</a> &middot; Prefer email? <a href="mailto:info@harborlogic.cc">info@harborlogic.cc</a> or call <a href="tel:+12312875243">(231) 287-5243</a></p>
+
+    <form id="personalSoloForm" action="https://formspree.io/f/mykljkjo" method="POST">
+      <input type="hidden" name="_subject" id="inquirySubject" value="Harbor Logic | One-on-one inquiry">
+      <input type="hidden" name="inquiry_lane" value="One-on-one personal or solo">
       <div class="field">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
+        <label for="psName">Name</label>
+        <input type="text" id="psName" name="name" required autocomplete="name" placeholder="Your name">
       </div>
       <div class="field">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        <label for="psEmail">Email</label>
+        <input type="email" id="psEmail" name="email" required autocomplete="email" placeholder="you@example.com">
       </div>
       <div class="field">
-        <label for="task">One recurring task you&rsquo;d like to make easier</label>
-        <textarea id="task" name="task" rows="3" required placeholder="For example: turning showing notes into a buyer follow-up, drafting estimates from site notes, or summarizing weekly updates."></textarea>
+        <label for="psBusiness">Business name or role (optional)</label>
+        <input type="text" id="psBusiness" name="business_or_role" autocomplete="organization" placeholder="Leave blank if this is for personal life">
       </div>
       <div class="field">
-        <label for="business">Business or role <span style="text-transform:none;letter-spacing:0;opacity:0.6;">(optional)</span></label>
-        <input type="text" id="business" name="business" autocomplete="organization" placeholder="Optional — e.g. realtor, contractor, or personal use">
+        <label for="helpType">Help type</label>
+        <select id="helpType" name="help_type" required>
+          <option value="Personal systems">Personal systems</option>
+          <option value="Solo business systems">Solo business systems</option>
+          <option value="Personal AI setup">Personal AI setup</option>
+          <option value="Unsure">Unsure</option>
+        </select>
+      </div>
+      <div class="field" id="aiPrefField">
+        <label for="aiPreference">AI preference (optional)</label>
+        <select id="aiPreference" name="ai_preference">
+          <option value="">Select one (optional)</option>
+          <option value="Keep it AI-free">Keep it AI-free</option>
+          <option value="I'm interested in AI">I&rsquo;m interested in AI</option>
+          <option value="Help me decide">Help me decide</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="psTask">Short description of the task</label>
+        <textarea id="psTask" name="task_description" rows="4" required aria-describedby="psTaskHint" placeholder="Example: keeping track of weekly shifts and class deadlines, or following up on customer estimates."></textarea>
+        <p class="field-hint" id="psTaskHint">Describe the task in general terms. Leave out client names, passwords and private details.</p>
       </div>
       <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off">
-      <button type="submit" class="submit" id="submitBtn">
-        <span id="submitText">Tell me what you&rsquo;d like to make easier</span>
+      <button type="submit" class="submit" id="psSubmitBtn">
+        <span id="psSubmitText">Send my inquiry</span>
         <span class="arrow">&rarr;</span>
       </button>
-      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      <div class="form-status" id="psFormStatus" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
-
 </main>
+
 <footer class="sr">
   <a href="#top" class="back-to-top">
     <span class="arrow-up">&uarr;</span>
@@ -1991,38 +2006,58 @@
 </footer>
 
 <script>
-  // ── EXAMPLE TABS ──
-  const tabs = Array.from(document.querySelectorAll('.example-tab'));
-  const panels = Array.from(document.querySelectorAll('.example-panel'));
+  const form = document.getElementById('personalSoloForm');
+  const helpType = document.getElementById('helpType');
+  const aiPrefField = document.getElementById('aiPrefField');
+  const aiPreference = document.getElementById('aiPreference');
+  const inquirySubject = document.getElementById('inquirySubject');
+  const submitBtn = document.getElementById('psSubmitBtn');
+  const submitText = document.getElementById('psSubmitText');
+  const status = document.getElementById('psFormStatus');
 
-  function activateTab(tab) {
-    tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
-    panels.forEach((p) => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+  function syncHelpFields() {
+    const selected = helpType.value || 'Unsure';
+    inquirySubject.value = 'Harbor Logic | One-on-one inquiry - ' + selected;
+    const isExplicitAi = selected === 'Personal AI setup';
+    aiPrefField.classList.toggle('is-hidden', isExplicitAi);
+    aiPreference.disabled = isExplicitAi;
+    if (isExplicitAi) {
+      aiPreference.value = '';
+    }
   }
 
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => activateTab(tab));
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        const next = tabs[(idx + 1) % tabs.length];
-        next.focus();
-        activateTab(next);
-      } else if (e.key === 'ArrowLeft') {
-        const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
-        prev.focus();
-        activateTab(prev);
+  function applyHashPreset() {
+    const hash = window.location.hash.toLowerCase();
+    if (hash === '#personal') {
+      helpType.value = 'Personal systems';
+      syncHelpFields();
+    } else if (hash === '#solo') {
+      helpType.value = 'Solo business systems';
+      syncHelpFields();
+    } else if (hash === '#ai-fit') {
+      helpType.value = 'Personal AI setup';
+      syncHelpFields();
+    }
+  }
+
+  helpType.addEventListener('change', syncHelpFields);
+  window.addEventListener('hashchange', applyHashPreset);
+
+  document.querySelectorAll('[data-select-help]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const choice = trigger.getAttribute('data-select-help');
+      if (choice) {
+        helpType.value = choice;
+        syncHelpFields();
       }
     });
   });
 
-  // ── FORM HANDLER ──
-  const form = document.getElementById('personalAiForm');
-  const submitBtn = document.getElementById('submitBtn');
-  const submitText = document.getElementById('submitText');
-  const status = document.getElementById('formStatus');
+  applyHashPreset();
+  syncHelpFields();
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  async function submitInquiry() {
+    syncHelpFields();
     submitBtn.disabled = true;
     submitText.textContent = 'Sending...';
     status.className = 'form-status';
@@ -2035,34 +2070,47 @@
         headers: { 'Accept': 'application/json' }
       });
 
-      if (response.ok) {
-        status.className = 'form-status success';
-        status.textContent = 'Thanks — your note is in. I\'ll reply with pilot availability and next steps.';
-        form.reset();
-        submitText.textContent = 'Inquiry Sent';
-        if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'personal_ai_help' });
-      } else {
+      if (!response.ok) {
         throw new Error('Submission failed');
+      }
+
+      const submittedHelpType = helpType.value;
+      status.className = 'form-status success';
+      status.textContent = "Thanks, I received your message. I'll reply with a suggested next step and confirm the price before you book.";
+      form.reset();
+      syncHelpFields();
+      submitText.textContent = 'Inquiry Sent';
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', { form_name: 'personal_solo_inquiry', help_type: submittedHelpType });
       }
     } catch (err) {
       status.className = 'form-status error';
-      status.textContent = 'Something went wrong. Please try again or email info@harborlogic.cc.';
-      submitText.textContent = 'Tell me what you’d like to make easier';
+      status.textContent = 'Your message could not be sent, and your entries are still here. ';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'retry-btn';
+      retry.textContent = 'Try again';
+      retry.addEventListener('click', () => {
+        submitInquiry();
+      });
+      status.appendChild(retry);
+      const fallback = document.createElement('span');
+      fallback.textContent = ' or email info@harborlogic.cc.';
+      status.appendChild(fallback);
+      submitText.textContent = 'Send my inquiry';
       submitBtn.disabled = false;
     }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitInquiry();
   });
 
-  // ── STICKY NAV ──
   const navbar = document.getElementById('navbar');
-
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
   }, { passive: true });
-
 </script>
 
 <script src="/site-ui.js"></script>
