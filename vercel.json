@@ -47,6 +47,22 @@
     {
       "source": "/real-estate-workshop",
       "destination": "/real-estate-workshop.html"
+    },
+    {
+      "source": "/personal-solo",
+      "destination": "/personal-solo.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/personal-ai-help",
+      "destination": "/personal-solo",
+      "permanent": true
+    },
+    {
+      "source": "/personal-ai-help.html",
+      "destination": "/personal-solo.html",
+      "permanent": true
     }
   ]
 }
