@@ -286,6 +286,10 @@ h1 {
   animation: reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
 }
 
+@media (min-width: 881px) {
+  h1 { font-variation-settings: "opsz" 24; }
+}
+
 
 h1 em {
   font-style: italic;
