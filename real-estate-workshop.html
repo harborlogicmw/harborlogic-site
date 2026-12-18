@@ -12,18 +12,43 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Real Estate Workshop — Hands-On AI for Your Agents | Harbor Logic</title>
-<meta name="description" content="A 90-minute, hands-on AI workshop for real estate offices in Northern Michigan. Agents practice on listing remarks, showing follow-ups, transaction timelines, and seller updates, and leave with a printed guidebook.">
+<meta name="description" content="A 90-minute hands-on AI workshop for Northern Michigan real estate offices. Practice listing remarks, follow-ups, and timelines with a guidebook.">
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
 <meta property="og:title" content="Harbor Logic Real Estate Workshop — AI your agents can use the next morning">
-<meta property="og:description" content="A 90-minute, hands-on workshop at your office. Agents use Claude on the work that fills their week, with a person checking facts, money, and fair housing before anything goes out.">
+<meta property="og:description" content="A 90-minute hands-on AI workshop for Northern Michigan real estate offices. Practice listing remarks, follow-ups, and timelines with a guidebook.">
 <meta property="og:image" content="https://www.harborlogic.cc/og-image.png">
-<meta property="og:url" content="https://www.harborlogic.cc/real-estate-workshop.html">
+<meta property="og:url" content="https://www.harborlogic.cc/real-estate-workshop">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://www.harborlogic.cc/real-estate-workshop.html">
+<link rel="canonical" href="https://www.harborlogic.cc/real-estate-workshop">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Harbor Logic Real Estate AI Workshop",
+  "serviceType": "Hands-on AI workshop for real estate offices",
+  "url": "https://www.harborlogic.cc/real-estate-workshop",
+  "description": "A 90-minute hands-on AI workshop for Northern Michigan real estate offices. Practice listing remarks, follow-ups, and timelines with a guidebook.",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Harbor Logic",
+    "url": "https://www.harborlogic.cc/",
+    "email": "info@harborlogic.cc",
+    "telephone": "+1-231-287-5243",
+    "founder": {
+      "@type": "Person",
+      "name": "Michael Wilson"
+    }
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Northern Michigan"
+  }
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,8 +244,7 @@
   const submitText = document.getElementById('submitText');
   const status = document.getElementById('formStatus');
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  async function submitRealEstateForm() {
     submitBtn.disabled = true;
     submitText.textContent = 'Sending...';
     status.className = 'form-status';
@@ -244,10 +268,30 @@
       }
     } catch (err) {
       status.className = 'form-status error';
-      status.textContent = 'Something went wrong. Please try again or email info@harborlogic.cc.';
+      status.textContent = 'Your message could not be sent, and your entries are still here. ';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'retry-btn';
+      retry.textContent = 'Try again';
+      retry.addEventListener('click', () => {
+        if (typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        } else if (form.reportValidity()) {
+          submitRealEstateForm();
+        }
+      });
+      status.appendChild(retry);
+      const fallback = document.createElement('span');
+      fallback.textContent = ' or email info@harborlogic.cc.';
+      status.appendChild(fallback);
       submitText.textContent = 'Ask About a Workshop';
       submitBtn.disabled = false;
     }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitRealEstateForm();
   });
 
   // ── STICKY NAV ──

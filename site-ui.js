@@ -70,8 +70,7 @@
     status.setAttribute('aria-live', 'polite');
     form.insertAdjacentElement('afterend', status);
 
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
+    async function submitNewsletter() {
       if (button) {
         button.disabled = true;
         button.textContent = 'Sending...';
@@ -93,12 +92,32 @@
         if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'newsletter' });
       } catch (err) {
         status.className = 'newsletter-status error';
-        status.textContent = 'Something went wrong. Please try again or email info@harborlogic.cc.';
+        status.textContent = 'Your signup could not be sent, and your email is still here. ';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'retry-btn';
+        retry.textContent = 'Try again';
+        retry.addEventListener('click', () => {
+          if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+          } else if (form.reportValidity()) {
+            submitNewsletter();
+          }
+        });
+        status.appendChild(retry);
+        const fallback = document.createElement('span');
+        fallback.textContent = ' or email info@harborlogic.cc.';
+        status.appendChild(fallback);
         if (button) {
           button.textContent = original;
           button.disabled = false;
         }
       }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      submitNewsletter();
     });
   });
 })();
