@@ -11,14 +11,14 @@
   gtag('config', 'G-H0LTB0KNQL');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harbor Logic | Personal &amp; Business Systems in Northern Michigan</title>
-<meta name="description" content="Harbor Logic helps people in Northern Michigan organize their week, run a solo business, or keep a team on the same page with practical systems and optional AI.">
+<title>Harbor Logic | Simple Business &amp; Hospitality Systems in Northern Michigan</title>
+<meta name="description" content="I help small businesses and hospitality teams turn messy daily routines into simple, repeatable systems built inside the email, spreadsheets, and tools your staff already knows.">
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<meta property="og:title" content="Harbor Logic | Personal &amp; Business Systems in Northern Michigan">
-<meta property="og:description" content="Less to remember. More under control. Practical personal, solo business, and team systems in Northern Michigan — built in the tools you already use, with or without AI.">
+<meta property="og:title" content="Harbor Logic | Simple Business &amp; Hospitality Systems in Northern Michigan">
+<meta property="og:description" content="Less to remember. More under control. Simple, repeatable systems for small businesses and hospitality teams in Northern Michigan — built inside the tools your staff already knows.">
 <meta property="og:image" content="https://www.harborlogic.cc/og-image.png">
 <meta property="og:url" content="https://www.harborlogic.cc/">
 <meta property="og:type" content="website">
@@ -32,7 +32,7 @@
   "url": "https://www.harborlogic.cc/",
   "email": "info@harborlogic.cc",
   "telephone": "+1-231-287-5243",
-  "description": "Harbor Logic builds practical operating systems for small businesses, organizing SOPs, checklists, training, workflows, business rules, and AI-ready context around the tools each client already uses — Google Workspace, Microsoft 365, Notion, local file systems, or locally hosted AI. Systems first. Tools second. Serving operators in Northern Michigan and beyond.",
+  "description": "Harbor Logic helps small businesses and hospitality teams turn messy daily routines into simple, repeatable systems — opening, closing, and training playbooks, checklists, and practical automations built inside the email, spreadsheets, and tools your staff already knows. Serving operators in Northern Michigan and beyond.",
   "areaServed": {
     "@type": "AdministrativeArea",
     "name": "Northern Michigan"
@@ -63,6 +63,172 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/site-styles.css?v=20261218b">
+<style>
+/* Homepage-specific layout refinements — preserves shared design tokens & typography */
+.hero-eyebrow {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 24px;
+  animation: reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--teal);
+  vertical-align: middle;
+  margin-right: 14px;
+  transform: translateY(-2px);
+}
+
+.hero-trust {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bone-muted);
+  animation: reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both;
+}
+
+.hero-trust .dot {
+  color: var(--teal);
+}
+
+#how-it-works,
+#about,
+#contact {
+  scroll-margin-top: 90px;
+}
+
+.pricing-tier-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-raised);
+  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--teal);
+  border-radius: 12px;
+  padding: 32px 28px;
+}
+
+.pricing-card::before {
+  display: none;
+}
+
+.pricing-card .service-name {
+  font-size: 26px;
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.pricing-meta {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--teal-soft);
+  margin-bottom: 16px;
+}
+
+.pricing-meta .price-amount {
+  display: block;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--bone);
+  margin-bottom: 4px;
+}
+
+.pricing-meta .price-detail {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-soft);
+}
+
+.pricing-who {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--bone-dim);
+}
+
+.pricing-card .service-deliverables {
+  flex: 1;
+  margin-top: 22px;
+  padding-top: 22px;
+  margin-bottom: 28px;
+  gap: 13px;
+}
+
+.pricing-card .service-deliverables li {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--bone-dim);
+}
+
+.pricing-card .service-deliverables li strong {
+  color: var(--bone);
+  font-weight: 600;
+}
+
+.pricing-card-cta {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.pricing-card .hero-cta.pricing-card-cta {
+  animation: none;
+  padding: 15px 22px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pricing-card .store-cta.pricing-card-cta {
+  margin-top: auto;
+  padding: 15px 22px;
+}
+
+@media (max-width: 1020px) {
+  .pricing-tier-grid {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-trust {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hero-trust .dot {
+    display: none;
+  }
+}
+</style>
 <link rel="stylesheet" href="/site-accessibility.css?v=20260918">
 <noscript><style>
 @media (max-width: 880px) {
@@ -89,12 +255,12 @@
     <span class="nav-wordmark">Harbor Logic</span>
   </a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#who-we-help">Who We Help</a></li>
-    <li><a href="services.html">Services &amp; Pricing</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
     <li><a href="workshops.html">Workshops</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="blog/index.html">The Log</a></li>
-    <li><a href="#who-we-help" class="nav-cta">Let&rsquo;s Talk</a></li>
+    <li><a href="#contact" class="nav-cta">Book a 15-Minute Fit Call</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
     <span></span>
@@ -106,137 +272,153 @@
 <div class="nav-spacer" id="top"></div>
 
 <div class="topbar">
-  <div class="topbar-meta">Systems First <span class="dot">·</span> Tools Second <span class="dot">·</span> Northern Michigan</div>
+  <div class="topbar-meta">Process First <span class="dot">&middot;</span> Systems Second <span class="dot">&middot;</span> Northern Michigan</div>
 </div>
 
 <main id="main-content" tabindex="-1">
 <div class="container">
 
   <section class="lede">
+    <div class="hero-eyebrow">LESS TO REMEMBER. MORE UNDER CONTROL.</div>
 
     <h1>
-      Less to remember.<br>
-      <em>More under control.</em>
+      Your business shouldn&rsquo;t fall apart when you <em>take a day off.</em>
     </h1>
 
     <div class="lede-copy" style="max-width:64ch;">
-      <p class="sub">
-        Harbor Logic helps people and small businesses in Northern Michigan turn the details they carry in their heads into simple systems they can count on. We start with one thing that keeps slipping through the cracks and build around the tools you already use.
-      </p>
-      <p class="sub" style="font-size:16px;margin-top:16px;color:var(--bone);max-width:56ch;">
-        That might mean one shared calendar for a busy household, a reminder to follow up on an estimate, or a handoff note that tells the next shift exactly what&rsquo;s still open.
+      <p class="sub" style="max-width:60ch;">
+        I help small businesses and hospitality teams turn messy daily routines into simple, repeatable systems&mdash;built right inside the email, spreadsheets, and tools your staff already knows. No confusing software. No tech jargon. Just hours back in your week.
       </p>
 
       <div class="hero-actions">
-        <a href="#who-we-help" class="hero-cta">
-          <span>Find your starting point</span>
-          <span class="arrow">&rarr;</span>
+        <a href="#contact" class="hero-cta">
+          <span>Book a 15-Minute Fit Call</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
-        <a href="#contact" class="hero-secondary">
-          <span>Request a free Operations Audit</span>
-          <span class="arrow">&rarr;</span>
+        <a href="#pricing" class="hero-secondary">
+          <span>See How Pricing Works &darr;</span>
         </a>
       </div>
     </div>
 
     <div class="lede-rule"></div>
 
-    <div class="pillars">
-      <span>Personal</span>
-      <span>Solo Business</span>
-      <span>Teams</span>
+    <div class="hero-trust" aria-label="Key commitments">
+      <span>Works inside the tools you already use</span>
+      <span class="dot" aria-hidden="true">&middot;</span>
+      <span>Fixed pricing, no surprise hourly bills</span>
+      <span class="dot" aria-hidden="true">&middot;</span>
+      <span>Built in Northern Michigan for real-world teams</span>
     </div>
   </section>
 
 </div>
 
-<!-- WHO WE HELP -->
-<section class="services" id="who-we-help" style="border-top:1px solid var(--hairline);" aria-labelledby="who-we-help-title">
+<!-- HOW IT WORKS -->
+<section class="services" id="how-it-works" style="border-top:1px solid var(--hairline);" aria-labelledby="how-it-works-title">
   <div class="services-header sr">
-    <div class="services-label">Who We Help</div>
-    <h2 class="services-title" id="who-we-help-title">What would you like to <em>make easier?</em></h2>
+    <div class="services-label">How It Works</div>
+    <h2 class="services-title" id="how-it-works-title">How we get your business out of your head and <em>into a system</em></h2>
+    <p class="expertise-subhead">I don&rsquo;t sell AI or drop a binder on your desk and disappear. I fix the process first, build it around how your team actually works, and make sure it sticks.</p>
   </div>
   <div class="services-grid">
-    <a href="personal-solo.html#personal" class="service-card sr" style="text-decoration:none;display:flex;flex-direction:column;cursor:pointer;">
-      <div class="service-step">01 &middot; Personal</div>
-      <h3 class="service-name">My everyday life</h3>
-      <p class="service-desc" style="flex:1;">My appointments, errands and reminders are scattered across texts, notes and calendars. I want one place to see what needs my attention this week.</p>
-      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:18px;display:inline-flex;align-items:center;gap:8px;">Explore personal systems <span class="arrow">&rarr;</span></span>
-    </a>
-    <a href="personal-solo.html#solo" class="service-card sr" style="text-decoration:none;display:flex;flex-direction:column;cursor:pointer;">
-      <div class="service-step">02 &middot; Solo business</div>
-      <h3 class="service-name">My solo business</h3>
-      <p class="service-desc" style="flex:1;">I&rsquo;m doing the work and keeping up with every customer. I want to know which quotes need a follow-up and which jobs are ready to schedule.</p>
-      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:18px;display:inline-flex;align-items:center;gap:8px;">Explore solo business systems <span class="arrow">&rarr;</span></span>
-    </a>
-    <a href="#teams" class="service-card sr" style="text-decoration:none;display:flex;flex-direction:column;cursor:pointer;">
-      <div class="service-step">03 &middot; Teams</div>
-      <h3 class="service-name">My team</h3>
-      <p class="service-desc" style="flex:1;">The same questions come back to me every shift. I want my team to find the answer and know what to do next, even when I&rsquo;m away.</p>
-      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:18px;display:inline-flex;align-items:center;gap:8px;">Explore team systems <span class="arrow">&rarr;</span></span>
-    </a>
+    <article class="service-card sr">
+      <div class="service-step">Step 1</div>
+      <h3 class="service-name">Find the Bottleneck</h3>
+      <p class="service-desc">We start with a quick 15-minute call to see if I can genuinely help. If it&rsquo;s a fit, I spend two weeks looking at your biggest daily headache&mdash;whether that&rsquo;s shift handoffs, chasing invoices, or training new hires&mdash;and hand you a plain-English plan to fix it.</p>
+    </article>
+    <article class="service-card sr">
+      <div class="service-step">Step 2</div>
+      <h3 class="service-name">Build It Around Your Team</h3>
+      <p class="service-desc">I turn that plan into simple checklists, tracking tools, and automated busywork-killers inside the email and apps your team already uses. I walk your staff through everything in plain English and stay close for 30 days so nothing collects dust.</p>
+    </article>
+    <article class="service-card sr">
+      <div class="service-step">Step 3</div>
+      <h3 class="service-name">Keep It Running Smoothly</h3>
+      <p class="service-desc">Businesses change, staff turns over, and things break. Each month, I maintain your systems, update your team playbooks when your rules change, and build one new time-saving upgrade so you never slide back into chaos.</p>
+    </article>
   </div>
 </section>
 
-<!-- HOW I WORK -->
-<section class="about" id="how-i-work" style="border-top:1px solid var(--hairline);">
-  <div class="about-inner">
-    <div class="sr">
-      <div class="about-label">How I work</div>
-      <h2 class="about-title">Show me the last time<br><em>something slipped through the cracks.</em></h2>
-    </div>
-    <div class="about-body sr">
-      <p>We&rsquo;ll walk through what happened, simplify the steps and try the new routine with tools you already use.</p>
-      <div style="margin-top:26px;font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--bone-muted);">Built around the way you already work</div>
-      <div style="display:flex;flex-wrap:wrap;row-gap:10px;margin-top:14px;max-width:66ch;font-family:'Inter Tight',sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--bone-dim);">
-        <span style="white-space:nowrap;">Google Workspace<span style="color:var(--teal);padding:0 14px;">&middot;</span></span>
-        <span style="white-space:nowrap;">Microsoft 365<span style="color:var(--teal);padding:0 14px;">&middot;</span></span>
-        <span style="white-space:nowrap;">Notion<span style="color:var(--teal);padding:0 14px;">&middot;</span></span>
-        <span style="white-space:nowrap;">Your own files &amp; servers<span style="color:var(--teal);padding:0 14px;">&middot;</span></span>
-        <span style="white-space:nowrap;">Local AI</span>
-      </div>
-    </div>
+<!-- 3-TIER PRICING SECTION -->
+<section class="services" id="pricing" style="border-top:1px solid var(--hairline);" aria-labelledby="pricing-title">
+  <div class="services-header sr">
+    <div class="services-label">Pricing</div>
+    <h2 class="services-title" id="pricing-title">Simple, Fixed Pricing. <em>No Blank Checks.</em></h2>
+    <p class="expertise-subhead">Start with a low-risk plan, prove it works for your team, and only pay for what actually saves you time.</p>
+  </div>
+  <div class="pricing-tier-grid">
+    <!-- Card 1 -->
+    <article class="service-card pricing-card sr">
+      <div class="service-step">01 &middot; Diagnostic &amp; Plan</div>
+      <h3 class="service-name">The Operations Blueprint</h3>
+      <p class="pricing-meta">
+        <span class="price-amount">$2,000 flat</span>
+        <span class="price-detail">2-week turnaround</span>
+      </p>
+      <p class="pricing-who">Best for owners who know something is costing them hours every week, but don&rsquo;t have time to untangle it.</p>
+      <ul class="service-deliverables">
+        <li>Hands-on review of your team&rsquo;s biggest operational bottleneck</li>
+        <li>A plain-English step-by-step action plan you own outright&mdash;whether you hire me to build it or not</li>
+        <li><strong>1 immediate quick-win fix</strong> installed during the review so you see relief right away</li>
+        <li><strong>Zero-risk guarantee:</strong> 100% of your $2,000 fee is credited toward your Core System Build if you move forward within 30 days</li>
+      </ul>
+      <a href="#contact" class="hero-cta pricing-card-cta" data-select-need="Operations Blueprint ($2,000)">
+        <span>Book a 15-Minute Fit Call</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="service-card pricing-card sr">
+      <div class="service-step">02 &middot; Implementation</div>
+      <h3 class="service-name">The Core System Build</h3>
+      <p class="pricing-meta">
+        <span class="price-amount">Starting at $5,000&ndash;$6,000</span>
+        <span class="price-detail">Fixed quote before we start</span>
+      </p>
+      <p class="pricing-who">Best for teams ready to permanently replace scattered texts, sticky notes, and manual data entry.</p>
+      <ul class="service-deliverables">
+        <li>One central operations hub with opening, closing, and training playbooks your staff can pull up in 10 seconds</li>
+        <li><strong>1&ndash;2 custom time-saving automations</strong> (such as invoice intake, shift handoffs, or client onboarding) built inside your existing tools</li>
+        <li>Live, plain-English training with you and your staff</li>
+        <li>30 days of hands-on post-launch support to tweak anything that feels clunky</li>
+        <li><strong>Simple terms:</strong> 50% upfront, 50% at handoff&mdash;no surprise hourly bills</li>
+      </ul>
+      <a href="#contact" class="store-cta pricing-card-cta" data-select-need="Operations Blueprint ($2,000)">
+        <span>Start With a Blueprint</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="service-card pricing-card sr">
+      <div class="service-step">03 &middot; Ongoing Support</div>
+      <h3 class="service-name">Managed Operations Partner</h3>
+      <p class="pricing-meta">
+        <span class="price-amount">$1,500 / month</span>
+        <span class="price-detail">90-day initial commitment, then month-to-month</span>
+      </p>
+      <p class="pricing-who">Best for owners who want their systems maintained and upgraded every month without hiring another employee.</p>
+      <ul class="service-deliverables">
+        <li>Ongoing monitoring and fast troubleshooting if an integration or tool hiccups</li>
+        <li>Playbook and checklist updates whenever your staff, menu, or procedures change</li>
+        <li><strong>1 new time-saving improvement</strong> built and rolled out every month</li>
+        <li>Direct priority access to me when something needs attention</li>
+        <li><strong>The math:</strong> Less than half the cost of a part-time office admin&mdash;with zero turnover, no payroll taxes, and no training required.</li>
+      </ul>
+      <a href="#contact" class="store-cta pricing-card-cta" data-select-need="Managed Operations Partner ($1,500/mo)">
+        <span>Ask About Ongoing Support</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </article>
   </div>
 </section>
 
-<!-- TEAM SYSTEMS: OFFER, STAFF COMPARISON & SAMPLE SCORECARD -->
-<section class="services" id="offer" style="border-top:1px solid var(--hairline);">
-  <div class="services-header sr" id="teams">
-    <div class="services-label">Team Systems</div>
-    <h2 class="services-title">Start with the work that keeps <em>landing on the same desk.</em></h2>
-    <p class="expertise-subhead">Repeated questions. Inconsistent handoffs. Work that waits until the right person has time. I find where the operation gets stuck and what would make the biggest difference.</p>
-    <p class="expertise-subhead">That might mean an onboarding checklist your team can follow, a clearer office-to-field handoff, or a reporting routine that makes the next decision easier. <strong style="font-weight:400;color:var(--bone);">It does not have to be the whole operation.</strong> Focused projects start at $750 and do not require an audit, a Blueprint, or anything after them.</p>
-  </div>
-  <div class="services-grid" id="process">
-    <div class="service-card sr">
-      <div class="service-step">01 &middot; Free first step</div>
-      <h3 class="service-name">Get clarity.</h3>
-      <p class="service-desc">A free 45-minute Operations Audit shows where the business gets stuck and what to fix first. Useful whether or not we work together. <a href="#audit-outcome" style="color:var(--teal);">See the sample scorecard</a>.</p>
-    </div>
-    <div class="service-card sr">
-      <div class="service-step">02 &middot; Paid planning</div>
-      <h3 class="service-name">Know what to fix.</h3>
-      <p class="service-desc">If a broader plan would help, the Blueprint sets out what to fix, who owns it, and the order to build it. Use the plan with your team or ask Harbor Logic to implement it.</p>
-    </div>
-    <div class="service-card sr">
-      <div class="service-step">03 &middot; Optional implementation</div>
-      <h3 class="service-name">Put it to work.</h3>
-      <p class="service-desc">A separately scoped Build puts the system into the tools that fit your operation, with team training, handoff, and 30 days of support. Ongoing Partner support is optional.</p>
-    </div>
-  </div>
-  <div class="pricing-followup" style="display:flex;flex-wrap:wrap;justify-content:center;gap:18px 24px;">
-    <a href="#contact" class="hero-cta" style="margin-top:0;">
-      <span>Request a free Operations Audit</span>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a href="services.html#teams" class="about-cta" style="align-self:center;">View Services &amp; Pricing</a>
-  </div>
-</section>
-
-<!-- OLD WAY vs HARBOR WAY (Team section) -->
+<!-- OLD WAY vs HARBOR WAY -->
 <section class="transformation" id="compare">
   <div class="transformation-inner sr">
-    <div class="transformation-label">Team Systems &middot; The Shift</div>
+    <div class="transformation-label">The Shift</div>
     <h2 class="transformation-title">The old way vs. <em>the Harbor way.</em></h2>
     <div class="transformation-grid">
       <div class="transformation-col before">
@@ -249,13 +431,13 @@
           <li>Work that&rsquo;s hard to hand off when people change</li>
         </ul>
       </div>
-      <div class="transformation-arrow">&rarr;</div>
+      <div class="transformation-arrow" aria-hidden="true">&rarr;</div>
       <div class="transformation-col after">
         <div class="transformation-col-label">The Harbor Way</div>
         <ul>
           <li>The system trains your staff &mdash; the work runs the same on any shift</li>
           <li>What the team learns is captured before it walks out</li>
-          <li>One connected business HQ holds every SOP, checklist, rule, and answer</li>
+          <li>One central operations hub holds every playbook, checklist, rule, and answer</li>
           <li>Your team has the answers without hunting someone down</li>
           <li>Documented work that carries over when people change</li>
         </ul>
@@ -264,80 +446,29 @@
   </div>
 </section>
 
-<!-- WHAT THE AUDIT PRODUCES (Team section) -->
-<section class="services" id="audit-outcome" style="border-top:1px solid var(--hairline);">
-  <div class="services-header sr">
-    <div class="services-label">Team Audit &middot; What you leave with</div>
-    <h2 class="services-title">A clear picture. <em>Three things to do next.</em></h2>
-    <p class="expertise-subhead">The free Operations Audit is useful on its own. You get a scored view of the five system gaps, the one constraint that is actually holding the business back, and three practical quick wins you can act on whether or not we work together.</p>
-  </div>
-  <div style="max-width:720px;margin:0 auto;background:var(--ink-raised);border:1px solid var(--hairline);border-radius:12px;padding:28px 32px;" class="sr">
-    <div class="outcome-scores-label" style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);margin-bottom:18px;">Five System Gaps &middot; sample</div>
-    <div class="outcome-scores" style="display:grid;gap:12px;font-size:14px;line-height:1.45;">
-      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--hairline);padding-bottom:8px;"><span>Knowledge capture</span><span style="color:var(--teal);">2 / 5</span></div>
-      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--hairline);padding-bottom:8px;"><span>Onboarding and training</span><span style="color:var(--teal);">3 / 5</span></div>
-      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--hairline);padding-bottom:8px;"><span>Communication and decisions</span><span style="color:var(--teal);">4 / 5</span></div>
-      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--hairline);padding-bottom:8px;"><span>Rhythm and accountability</span><span style="color:var(--teal);">3 / 5</span></div>
-      <div style="display:flex;justify-content:space-between;"><span>Data and visibility</span><span style="color:var(--teal);">2 / 5</span></div>
-    </div>
-    <div class="outcome-rest" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--hairline);">
-      <div style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--bone-muted);margin-bottom:6px;">Main constraint</div>
-      <div style="font-family:'Fraunces',serif;font-size:18px;margin-bottom:14px;">The same questions keep coming back to the same person.</div>
-      <div style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--bone-muted);margin-bottom:8px;">Three quick wins</div>
-      <ul style="margin:0;padding-left:18px;color:var(--bone-dim);font-size:14px;">
-        <li>One written onboarding checklist for the most common role</li>
-        <li>A single place for the five answers people ask every week</li>
-        <li>A simple handoff note between office and the floor</li>
-      </ul>
-    </div>
-  </div>
-  <div class="pricing-followup" style="margin-top:28px;max-width:720px;margin-left:auto;margin-right:auto;text-align:center;">
-    <p>The scorecard and quick wins are yours. No obligation to continue.</p>
-    <a href="#contact" class="about-cta">Request a free Operations Audit &rarr;</a>
-  </div>
-</section>
-
 <!-- THE GUIDE -->
 <section class="about" id="about">
   <div class="about-inner">
     <div class="sr">
       <div class="about-label">The Guide</div>
-      <h2 class="about-title">Built by someone who’s<br>lived your <em>Monday.</em></h2>
+      <h2 class="about-title">Built by someone who&rsquo;s<br>lived your <em>Monday.</em></h2>
     </div>
     <div class="about-body sr">
-      <p>I’m Michael Wilson. I spent 20 years in destination hospitality — Colorado ski country, then Northern Michigan resort towns and an island resort. Seven years as an F&amp;B Director at a four-season property, then the same role on the island: a strong operation, a big team, and every May a new crew to bring up to speed.</p>
-      <p>Those places ran well, and the reason they ran well was structure — what got written down, what got trained, and how fast someone could find the answer without coming to me. My job was to take that up a level and make the good version repeatable, so it held through the turnover. That’s the same work I do now — the business type changes, the problem doesn’t.</p>
+      <p>I&rsquo;m Michael Wilson. I spent 20 years in destination hospitality &mdash; Colorado ski country, then Northern Michigan resort towns and an island resort. Seven years as an F&amp;B Director at a four-season property, then the same role on the island: a strong operation, a big team, and every May a new crew to bring up to speed.</p>
+      <p>Those places ran well, and the reason they ran well was structure &mdash; what got written down, what got trained, and how fast someone could find the answer without coming to me. My job was to take that up a level and make the good version repeatable, so it held through the turnover. That&rsquo;s the same work I do now &mdash; the business type changes, the problem doesn&rsquo;t.</p>
 
       <div style="display:flex;flex-wrap:wrap;row-gap:14px;margin:32px 0;font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--bone-muted);">
-        <span style="white-space:nowrap;">20 yrs destination hospitality<span style="color:var(--teal);padding:0 14px;">·</span></span>
+        <span style="white-space:nowrap;">20 yrs destination hospitality<span style="color:var(--teal);padding:0 14px;">&middot;</span></span>
         <span style="white-space:nowrap;">350 seasonal staff</span>
       </div>
 
       <div class="editorial-note">
         <div style="font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:14px;">Why Harbor Logic?</div>
-        <p style="font-size:18px;margin:0;">Most AI consultants start with software. I start with the operation: what your team needs to know, what work repeats, where decisions get stuck, and what should stay human. Then we use the simplest tools that fit — Google, Microsoft, Notion, or your own hardware — with AI where it actually earns its place, including models that run entirely on your own machines when privacy matters. I don’t sell AI. I sell the hours it gives you back.</p>
+        <p style="font-size:18px;margin:0;">Most consultants start with shiny new software. I start with the operation: what your team needs to know, what work repeats, where decisions get stuck, and what should stay human. Then I build around the simplest tools your staff already knows&mdash;your email, spreadsheets, and everyday apps&mdash;automating busywork only where it genuinely saves you hours. I don&rsquo;t sell AI or complicated tech. I sell the hours a real system gives you back.</p>
       </div>
 
-      <p class="about-closer">Your business shouldn’t depend on one person remembering. Let’s fix that.</p>
+      <p class="about-closer">Your business shouldn&rsquo;t depend on one person remembering. Let&rsquo;s fix that.</p>
     </div>
-  </div>
-</section>
-
-<!-- WORKSHOPS (compact) -->
-<section class="services" id="workshops" style="border-top: 1px solid var(--hairline);">
-  <div class="services-header sr" style="margin-bottom:36px;">
-    <div class="services-label">Workshops</div>
-    <h2 class="services-title">Learn the Harbor way <em>before you hire me.</em></h2>
-    <p class="expertise-subhead" style="max-width:62ch;">Hands-on workshops for owners, managers, staff, and everyday people who want to make AI useful without rebuilding the technology they already use.</p>
-  </div>
-  <div style="max-width:1280px;margin:0 auto;">
-    <a href="workshops.html" class="service-card sr" style="display:block;text-decoration:none;cursor:pointer;">
-      <div class="service-step">Workshop 01</div>
-      <h3 class="service-name">Stop Using AI Like a Search Box</h3>
-      <p class="service-desc">Bring one recurring task. Leave with a better way to do it.</p>
-      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);display:inline-flex;align-items:center;gap:10px;margin-top:4px;">View Workshops <span class="arrow">&rarr;</span></span>
-    </a>
-    <p class="service-desc" style="margin-top:20px;">Running an office? Explore <a href="workshops.html#office-workshops" style="color:var(--teal);">workshops for your team</a>, including <a href="real-estate-workshop.html" style="color:var(--teal);">a 90-minute session for real estate agents</a>.</p>
   </div>
 </section>
 
@@ -350,82 +481,41 @@
   <div class="services-grid">
     <a href="blog/you-dont-have-five-problems.html" class="service-card sr" style="text-decoration:none;display:flex;flex-direction:column;cursor:pointer;">
       <div style="font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:16px;">7 min read</div>
-      <h3 class="service-name" style="font-size:20px;margin-bottom:12px;">You Don’t Have Five Problems. You Have One.</h3>
-      <p class="service-desc" style="flex:1;">Every operation has a list of what’s broken. The 20% test finds the one gap actually holding the business back.</p>
-      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:16px;display:inline-flex;align-items:center;gap:8px;">Read Article <span style="font-family:'Fraunces',serif;font-size:15px;">→</span></span>
+      <h3 class="service-name" style="font-size:20px;margin-bottom:12px;">You Don&rsquo;t Have Five Problems. You Have One.</h3>
+      <p class="service-desc" style="flex:1;">Every operation has a list of what&rsquo;s broken. The 20% test finds the one gap actually holding the business back.</p>
+      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:16px;display:inline-flex;align-items:center;gap:8px;">Read Article <span style="font-family:'Fraunces',serif;font-size:15px;">&rarr;</span></span>
     </a>
     <a href="blog/spreadsheets-vs-systems.html" class="service-card sr" style="text-decoration:none;display:flex;flex-direction:column;cursor:pointer;">
       <div style="font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:16px;">6 min read</div>
       <h3 class="service-name" style="font-size:20px;margin-bottom:12px;">Spreadsheets vs. Systems</h3>
-      <p class="service-desc" style="flex:1;">That master spreadsheet carried you far. Here’s how to know when it’s time to graduate.</p>
-      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:16px;display:inline-flex;align-items:center;gap:8px;">Read Article <span style="font-family:'Fraunces',serif;font-size:15px;">→</span></span>
+      <p class="service-desc" style="flex:1;">That master spreadsheet carried you far. Here&rsquo;s how to know when it&rsquo;s time to graduate.</p>
+      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:16px;display:inline-flex;align-items:center;gap:8px;">Read Article <span style="font-family:'Fraunces',serif;font-size:15px;">&rarr;</span></span>
     </a>
     <a href="blog/the-real-cost-of-tribal-knowledge.html" class="service-card sr" style="text-decoration:none;display:flex;flex-direction:column;cursor:pointer;">
       <div style="font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:16px;">6 min read</div>
       <h3 class="service-name" style="font-size:20px;margin-bottom:12px;">The Real Cost of Tribal Knowledge</h3>
-      <p class="service-desc" style="flex:1;">When only one person knows how something works, you don’t have a system — you have a single point of failure.</p>
-      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:16px;display:inline-flex;align-items:center;gap:8px;">Read Article <span style="font-family:'Fraunces',serif;font-size:15px;">→</span></span>
+      <p class="service-desc" style="flex:1;">When only one person knows how something works, you don&rsquo;t have a system &mdash; you have a single point of failure.</p>
+      <span style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);margin-top:16px;display:inline-flex;align-items:center;gap:8px;">Read Article <span style="font-family:'Fraunces',serif;font-size:15px;">&rarr;</span></span>
     </a>
   </div>
   <div style="text-align:center;margin-top:48px;" class="sr">
     <a href="blog/index.html" style="font-family:'Inter Tight',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);text-decoration:none;border:1px solid rgba(59,201,183,0.25);padding:12px 28px;border-radius:8px;transition:all 0.25s ease;display:inline-flex;align-items:center;gap:10px;" onmouseover="this.style.borderColor='rgba(59,201,183,0.5)';this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='rgba(59,201,183,0.25)';this.style.transform='translateY(0)';">
-      Read The Log <span style="font-family:'Fraunces',serif;font-size:15px;">→</span>
+      Read The Log <span style="font-family:'Fraunces',serif;font-size:15px;">&rarr;</span>
     </a>
-  </div>
-</section>
-
-<!-- RESOURCES SECTION -->
-<section class="store" id="resources">
-  <div class="store-header sr">
-    <div class="services-label">Operator Tools</div>
-    <h2 class="services-title">Pieces of the OS you can <em>start with.</em></h2>
-    <p class="expertise-subhead" style="max-width:60ch;">Start with a focused tool for the work in front of you. Explore the Excel workbooks on Etsy, or request a preview of the SOP Library.</p>
-  </div>
-  <div class="store-grid">
-    <div class="service-card sr" style="display: flex; flex-direction: column;">
-      <div class="service-step">Excel tools · Instant download</div>
-      <h3 class="service-name">Restaurant &amp; Bar Operations Bundle</h3>
-      <p class="service-desc">Four independent workbooks for landed costs, beverage pricing, stock counts, and kitchen operations. Organize waste, scheduled labor, and invoices with fictional examples and setup instructions to get you started.</p>
-      <p class="store-price">$49.99 <span>one-time</span></p>
-      <p class="service-desc" style="margin-bottom:22px;">Tested in Excel for Windows; Excel sold separately. Manual entries, with no POS connection.</p>
-      <a href="https://www.etsy.com/listing/4577768775" target="_blank" rel="noopener noreferrer" class="store-cta" style="margin-top: auto;">
-        <span>View bundle on Etsy</span><span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-    <div class="service-card sr" style="display: flex; flex-direction: column;">
-      <div class="service-step">Start with one task</div>
-      <h3 class="service-name">Practical Excel Workbooks</h3>
-      <p class="service-desc">Choose a focused workbook for product costs, drink margins, bar inventory, sales accounts, or team goals. Each listing explains what is included and the software you need.</p>
-      <a href="https://www.etsy.com/shop/HarborLogic" target="_blank" rel="noopener noreferrer" class="store-cta" style="margin-top: auto;">
-        <span>Shop Excel tools on Etsy</span><span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-
-    
-    <div class="service-card sr" style="display: flex; flex-direction: column;">
-      <div class="service-step">Documentation</div>
-      <h3 class="service-name">SOP Library</h3>
-      <p class="service-desc">26 operator-built SOPs covering opening/closing, training, service standards, labor, and reporting — the documentation layer of Harbor OS. Built from real seasons, not theory. Preview available on request.</p>
-      <a href="mailto:info@harborlogic.cc?subject=SOP%20Library%20Preview%20Request" class="store-cta" style="margin-top: auto;">
-        <span>Request preview</span>
-        <span class="arrow">→</span>
-      </a>
-    </div>
-
   </div>
 </section>
 
 <!-- FINAL CTA / CONTACT SECTION -->
 <section class="contact-section" id="contact">
   <div class="form-card sr">
-    <div class="form-label">Free Operations Audit</div>
-    <h2 class="form-title">Start with<br><em>a free audit.</em></h2>
-    <p class="form-note">45 minutes. You’ll leave with your Five System Gaps scorecard — a clear picture of where the business leaks time, money, and knowledge, and exactly what to fix first. Limited spots each month.</p>
+    <div class="form-label">15-Minute Fit Call</div>
+    <h2 class="form-title">Book a 15-Minute<br><em>Fit Call.</em></h2>
+    <p class="form-note">A quick, no-pressure 15-minute call to talk through what&rsquo;s costing your team the most time each week and see if I can genuinely help. If it&rsquo;s not a fit, I&rsquo;ll tell you plainly.</p>
 
-    <p class="contact-help">No obligation to buy. Any paid work is scoped and priced before you decide. Looking for one-on-one personal or solo help? <a href="personal-solo.html#inquire">Use the Personal &amp; Solo inquiry form &rarr;</a><br>Prefer email? <a href="mailto:info@harborlogic.cc">info@harborlogic.cc</a> Or call <a href="tel:+12312875243">(231) 287-5243</a></p>
+    <p class="contact-help">Want to pick a time right now? <a href="https://calendly.com/mwilson-harborlogic/free-operations-audit" target="_blank" rel="noopener noreferrer">Open my booking calendar &rarr;</a><br>Prefer email? <a href="mailto:info@harborlogic.cc">info@harborlogic.cc</a> Or call <a href="tel:+12312875243">(231) 287-5243</a></p>
 
     <form id="contactForm" action="https://formspree.io/f/mykljkjo" method="POST">
-      <input type="hidden" name="_subject" value="Operations Audit request — harborlogic.cc">
+      <input type="hidden" name="_subject" value="15-Minute Fit Call request — harborlogic.cc">
       <div class="field">
         <label for="name">Name</label>
         <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
@@ -439,24 +529,23 @@
         <input type="text" id="business" name="business" required autocomplete="organization" placeholder="Your business name and type">
       </div>
       <div class="field">
-        <label for="need">What do you need help with?</label>
+        <label for="need">What are you looking at first?</label>
         <select id="need" name="need">
           <option value="">Select one (optional)</option>
-          <option value="AI for a task">Making AI useful for a specific task</option>
-          <option value="Workflow or report">Fixing one workflow, integration, or report</option>
-          <option value="Whole operation">Organizing the whole operation</option>
-          <option value="Training">Training for me or my team</option>
-          <option value="Not sure">Not sure yet — let’s talk</option>
+          <option value="Operations Blueprint ($2,000)">The Operations Blueprint ($2,000 flat)</option>
+          <option value="Core System Build ($5,000-$6,000)">The Core System Build ($5,000&ndash;$6,000)</option>
+          <option value="Managed Operations Partner ($1,500/mo)">Managed Operations Partner ($1,500/mo)</option>
+          <option value="Not sure yet">Not sure yet &mdash; let&rsquo;s talk on the 15-minute call</option>
         </select>
       </div>
       <div class="field">
-        <label for="note">What would you like to make easier? (optional)</label>
-        <textarea id="note" name="note" rows="3" placeholder="A few sentences on your operation, or just the one thing you’d like to be easier."></textarea>
+        <label for="note">What&rsquo;s your biggest daily headache right now? (optional)</label>
+        <textarea id="note" name="note" rows="3" placeholder="Shift handoffs, chasing invoices, training new hires, or whatever keeps landing back on your desk."></textarea>
       </div>
       <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off">
       <button type="submit" class="submit" id="submitBtn">
-        <span id="submitText">Request My Free Audit</span>
-        <span class="arrow">→</span>
+        <span id="submitText">Book a 15-Minute Fit Call</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
       </button>
       <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
     </form>
@@ -467,18 +556,18 @@
 </main>
 <footer class="sr">
   <a href="#top" class="back-to-top">
-    <span class="arrow-up">↑</span>
+    <span class="arrow-up" aria-hidden="true">&uarr;</span>
     Back to top
   </a>
   <div class="footer-social">
-    <a href="https://www.instagram.com/harborlogic/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+    <a href="https://www.instagram.com/harborlogic/" target="_blank" rel="noopener noreferrer" aria-label="Follow Harbor Logic on Instagram">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
         <circle cx="12" cy="12" r="5"/>
         <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
       </svg>
     </a>
-    <a href="https://www.linkedin.com/company/harbor-logic/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on LinkedIn">
+    <a href="https://www.linkedin.com/company/harbor-logic/" target="_blank" rel="noopener noreferrer" aria-label="Follow Harbor Logic on LinkedIn">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
         <rect x="2" y="9" width="4" height="12"/>
@@ -486,20 +575,29 @@
       </svg>
     </a>
   </div>
-  <div>© 2026 Harbor Logic · Northern Michigan · <a href="tel:+12312875243" class="footer-privacy">(231) 287-5243</a> · <a href="privacy.html" class="footer-privacy">Privacy</a> &middot; <a href="https://www.etsy.com/shop/HarborLogic" target="_blank" rel="noopener noreferrer" class="footer-privacy">Shop Tools</a></div>
+  <div>&copy; 2026 Harbor Logic &middot; Northern Michigan &middot; <a href="tel:+12312875243" class="footer-privacy">(231) 287-5243</a> &middot; <a href="workshops.html" class="footer-privacy">Workshops</a> &middot; <a href="https://www.etsy.com/shop/HarborLogic" target="_blank" rel="noopener noreferrer" class="footer-privacy">Self-Serve Tools</a> &middot; <a href="privacy.html" class="footer-privacy">Privacy</a></div>
   <div class="footer-tagline">Clear thinking. Simple systems. Lasting change.</div>
 </footer>
 
 <script>
   // ── FORM HANDLER ──
   const form = document.getElementById('contactForm');
-  // Set to the Calendly link for the 45-minute audit to offer self-booking after a request.
-  const AUDIT_BOOKING_URL = 'https://calendly.com/mwilson-harborlogic/free-operations-audit';
+  // Existing Calendly booking link offered directly and after a fit-call request.
+  const FIT_CALL_BOOKING_URL = 'https://calendly.com/mwilson-harborlogic/free-operations-audit';
   const submitBtn = document.getElementById('submitBtn');
   const submitText = document.getElementById('submitText');
   const status = document.getElementById('formStatus');
+  const needSelect = document.getElementById('need');
 
-  async function submitAuditForm() {
+  document.querySelectorAll('[data-select-need]').forEach((cta) => {
+    cta.addEventListener('click', () => {
+      if (needSelect) {
+        needSelect.value = cta.getAttribute('data-select-need') || '';
+      }
+    });
+  });
+
+  async function submitFitCallForm() {
     submitBtn.disabled = true;
     submitText.textContent = 'Sending...';
     status.className = 'form-status';
@@ -514,19 +612,19 @@
 
       if (response.ok) {
         status.className = 'form-status success';
-        status.textContent = 'Thanks — your audit request is in. I\'ll be in touch to book your session.';
-        if (AUDIT_BOOKING_URL) {
-          status.textContent = 'Thanks — your audit request is in. ';
+        status.textContent = 'Thanks — your message is in. I\'ll follow up to book your 15-minute fit call.';
+        if (FIT_CALL_BOOKING_URL) {
+          status.textContent = 'Thanks — your message is in. ';
           const book = document.createElement('a');
-          book.href = AUDIT_BOOKING_URL;
+          book.href = FIT_CALL_BOOKING_URL;
           book.target = '_blank';
           book.rel = 'noopener noreferrer';
-          book.textContent = 'Pick a time for your 45-minute audit \u2192';
+          book.textContent = 'Pick a time for your 15-minute fit call \u2192';
           status.appendChild(book);
         }
         form.reset();
         submitText.textContent = 'Request Sent';
-        if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'operations_audit' });
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'fit_call' });
       } else {
         throw new Error('Submission failed');
       }
@@ -541,26 +639,25 @@
         if (typeof form.requestSubmit === 'function') {
           form.requestSubmit();
         } else if (form.reportValidity()) {
-          submitAuditForm();
+          submitFitCallForm();
         }
       });
       status.appendChild(retry);
       const fallback = document.createElement('span');
       fallback.textContent = ' or email info@harborlogic.cc.';
       status.appendChild(fallback);
-      submitText.textContent = 'Request My Free Audit';
+      submitText.textContent = 'Book a 15-Minute Fit Call';
       submitBtn.disabled = false;
     }
   }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    submitAuditForm();
+    submitFitCallForm();
   });
 
   // ── STICKY NAV ──
   const navbar = document.getElementById('navbar');
-  let lastScroll = 0;
 
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
@@ -569,9 +666,7 @@
     } else {
       navbar.classList.remove('scrolled');
     }
-    lastScroll = scrollY;
   }, { passive: true });
-
 </script>
 
 <script src="/site-ui.js"></script>
