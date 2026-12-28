@@ -67,7 +67,8 @@ body {
 .nav-wordmark { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bone); opacity: 0.9; }
 .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
 .nav-links a { font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bone-muted); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; transition: color 0.25s ease, border-color 0.25s ease; }
-.nav-links a:hover { color: var(--bone); border-bottom-color: var(--teal); }
+.nav-links a:hover,
+.nav-links a[aria-current="page"] { color: var(--bone); border-bottom-color: var(--teal); }
 .nav-cta { font-family: 'Inter Tight', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-deep) !important; background: linear-gradient(135deg, var(--teal-deep), var(--teal)); border: none; border-bottom: none !important; border-radius: 8px; padding: 10px 22px !important; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; box-shadow: 0 4px 16px -4px rgba(59,201,183,0.4); text-decoration: none; position: relative; overflow: hidden; display: inline-block; }
 .nav-cta:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 20px -4px rgba(59,201,183,0.5); color: var(--ink-deep) !important; border-bottom: none !important; }
 .nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 28px; height: 28px; cursor: pointer; background: none; border: none; padding: 0; z-index: 110; }
@@ -86,9 +87,29 @@ body {
 .blog-hero-label::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--teal); vertical-align: middle; margin-right: 14px; transform: translateY(-2px); }
 .blog-hero-title { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.03em; color: var(--bone); margin-bottom: 20px; }
 .blog-hero-title em { font-style: italic; font-weight: 400; background: linear-gradient(135deg, var(--teal), var(--teal-soft)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.blog-hero-sub { font-family: 'Fraunces', serif; font-size: 18px; line-height: 1.5; color: var(--bone-dim); max-width: 52ch; }
+.blog-hero-sub { font-family: 'Fraunces', serif; font-size: 18px; line-height: 1.5; color: var(--bone-dim); max-width: 58ch; }
+.blog-track-nav { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 28px; }
+.blog-track-pill { font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); text-decoration: none; padding: 10px 18px; border: 1px solid rgba(59,201,183,0.3); border-radius: 8px; transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease; }
+.blog-track-pill:hover, .blog-track-pill:focus-visible { border-color: var(--teal); background: rgba(59,201,183,0.08); transform: translateY(-1px); }
 
-.blog-grid { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 48px 120px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.blog-track { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 48px 72px; scroll-margin-top: 100px; }
+.blog-section-head { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 56px 48px 32px; border-top: 1px solid var(--hairline); scroll-margin-top: 100px; }
+.blog-section-label { font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-bottom: 12px; }
+.blog-section-label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--teal); vertical-align: middle; margin-right: 12px; transform: translateY(-2px); }
+.blog-section-title { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.15; letter-spacing: -0.02em; color: var(--bone); margin-bottom: 10px; }
+.blog-section-title em { font-style: italic; font-weight: 400; background: linear-gradient(135deg, var(--teal), var(--teal-soft)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.blog-section-sub { font-family: 'Fraunces', serif; font-size: 16px; line-height: 1.55; color: var(--bone-muted); max-width: 62ch; }
+.blog-track-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 28px; }
+.blog-track-card { background: var(--ink-raised); border: 1px solid var(--hairline); border-radius: 12px; padding: 28px 30px; display: flex; flex-direction: column; }
+.blog-track-card .read-time { font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-bottom: 12px; }
+.blog-track-card h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 22px; line-height: 1.25; color: var(--bone); margin-bottom: 12px; }
+.blog-track-card p { font-family: 'Fraunces', serif; font-size: 15px; line-height: 1.6; color: var(--bone-dim); flex: 1; margin-bottom: 20px; }
+.blog-track-links { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.blog-track-links a { font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.blog-track-links a:hover, .blog-track-links a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.blog-track-note { margin-top: 20px; font-size: 14px; color: var(--bone-muted); }
+
+.blog-grid { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 48px 100px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 
 /* ── ARTICLE CARD ── */
 .article-card {
@@ -205,7 +226,10 @@ body {
   .nav-spacer { height: 64px; }
 
   .blog-hero { padding: 48px 24px 40px; }
-  .blog-grid { padding: 0 24px 80px; grid-template-columns: 1fr; }
+  .blog-track { padding: 0 24px 56px; }
+  .blog-section-head { padding: 40px 24px 24px; }
+  .blog-track-grid { grid-template-columns: 1fr; gap: 20px; }
+  .blog-grid { padding: 0 24px 72px; grid-template-columns: 1fr; }
   .article-header { padding: 48px 24px 32px; }
   .article-body { padding: 32px 24px 60px; }
   .blog-cta { padding: 0 24px 60px; }
