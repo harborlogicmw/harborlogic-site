@@ -271,7 +271,8 @@
 
     <p class="contact-help">Looking for business consulting or a team Operations Audit instead? <a href="index.html#audit-form">Use the separate Business Operations Audit form &rarr;</a> &middot; Prefer a group class? <a href="workshops.html">See Harbor Logic Learning workshops &rarr;</a><br>Prefer email? <a href="mailto:info@harborlogic.cc">info@harborlogic.cc</a> or call <a href="tel:+12312875243">(231) 287-5243</a></p>
 
-    <form id="personalSoloForm" action="https://formspree.io/f/mykljkjo" method="POST">
+    <form id="personalSoloForm" action="/api/inquiry" method="POST">
+      <input type="hidden" name="form_lane" value="Personal &amp; Solo">
       <input type="hidden" name="_subject" id="inquirySubject" value="Harbor Logic | One-on-one inquiry">
       <input type="hidden" name="inquiry_lane" value="One-on-one personal or solo">
       <div class="field">
@@ -405,10 +406,12 @@
     status.textContent = '';
 
     try {
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload.source_page = window.location.pathname;
       const response = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
+        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
       });
 
       if (!response.ok) {

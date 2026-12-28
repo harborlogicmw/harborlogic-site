@@ -200,7 +200,8 @@
     <div class="newsletter-card">
       <h3>Stay in the current.</h3>
       <p>The Log, once a month: what’s working, what isn’t, and the systems behind it. No pitch, no filler.</p>
-      <form class="newsletter-form" action="https://formspree.io/f/mykljkjo" method="POST">
+      <form class="newsletter-form" action="/api/inquiry" method="POST">
+        <input type="hidden" name="form_lane" value="Newsletter">
         <input type="hidden" name="_subject" value="Newsletter signup — harborlogic.cc">
         <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off">
         <input type="email" name="email" autocomplete="email" placeholder="Your email address" required aria-label="Email address">

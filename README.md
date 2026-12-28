@@ -7,7 +7,7 @@ whatever tools a client already uses.
 ## Stack
 
 - Static HTML (no framework, no build step for the homepage)
-- Formspree for contact form submissions
+- Vercel serverless function (`/api/inquiry`) writing form submissions directly to Notion
 - Google Analytics (GA4)
 - Deployed on Vercel
 - Domain: harborlogic.cc
@@ -47,7 +47,7 @@ Common edits:
   - `--teal: #3bc9b7` — accent (`--teal-soft`, `--teal-deep` are the gradient stops)
   - `--bone: #e6e2d5` — body text (`--bone-dim`, `--bone-muted`, `--bone-faint` are the fades)
   - `--hairline: rgba(230, 226, 213, 0.08)` — dividers and borders
-- **Form endpoint**: `<form action="...">` attribute (currently `https://formspree.io/f/mykljkjo`)
+- **Form endpoint**: `/api/inquiry` (`api/inquiry.js` writes to the Harbor Logic `Website Inquiries` Notion database using `NOTION_API_KEY` and `NOTION_INQUIRIES_DB_ID` in Vercel environment variables; optional `NOTION_STATUS_TYPE` = `select` | `status` | `none`)
 - **Analytics**: GA4 tag `G-H0LTB0KNQL`, configured in the `<head>`
 - **Sitemap**: update the `<lastmod>` for any page you change in `sitemap.xml`
 
