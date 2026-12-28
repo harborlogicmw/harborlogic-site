@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/site-styles.css?v=20261228"><link rel="stylesheet" href="/site-accessibility.css?v=20261228">
+<link rel="stylesheet" href="/site-styles.css?v=20261228c"><link rel="stylesheet" href="/site-accessibility.css?v=20261228">
 <noscript><style>
 @media (max-width: 880px) {
   .navbar { position: relative; height: auto; flex-wrap: wrap; padding-top: 16px; }
@@ -65,6 +65,10 @@
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="atmosphere"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
 
 <div class="nav-overlay" id="navOverlay"></div>
 
@@ -220,20 +224,21 @@
     <p class="expertise-subhead" style="max-width:66ch;">Hands-on AI training built around work your team already does &mdash; available as a standalone session with one flat fee per office.</p>
   </div>
 
-  <div style="max-width:1280px;margin:0 auto;">
-    <div class="service-card sr">
-      <h3 class="service-name">60-minute office workshop</h3>
-      <p class="service-desc">Bring one recurring task your team wants to make easier. We&rsquo;ll build and review an AI-assisted workflow together.</p>
-      <div class="store-price" style="margin:6px 0 8px;"><span>One flat fee per office, quoted when we talk.</span></div>
-      <a href="mailto:info@harborlogic.cc?subject=Office%20Workshop%20Inquiry&amp;body=Office%20or%20business%20name%3A%0AApproximate%20team%20size%3A%0AWhat%20would%20you%20like%20your%20team%20to%20practice%3F%0A" class="about-cta">
+  <div class="services-grid two-up">
+    <div class="service-card sr" style="display:flex;flex-direction:column;">
+      <div class="service-step">60-minute session &middot; Any office</div>
+      <h3 class="service-name" style="font-size:24px;">60-minute office workshop</h3>
+      <p class="service-desc" style="flex:1;">Bring one recurring task your team wants to make easier. We&rsquo;ll build and review an AI-assisted workflow together. One flat fee per office, quoted when we talk.</p>
+      <a href="mailto:info@harborlogic.cc?subject=Office%20Workshop%20Inquiry&amp;body=Office%20or%20business%20name%3A%0AApproximate%20team%20size%3A%0AWhat%20would%20you%20like%20your%20team%20to%20practice%3F%0A" class="about-cta" style="margin-top:20px;align-self:flex-start;">
         <span>Email about the office workshop</span>
         <span class="arrow">&rarr;</span>
       </a>
     </div>
-    <div class="service-card sr" style="margin-top:24px;">
-      <h3 class="service-name">90-minute real estate workshop</h3>
-      <p class="service-desc">Agents practice using Claude for listing remarks, showing follow-ups, transaction timelines, and seller updates. They learn what to review before using the output and leave with a printed guidebook and a workflow they can use the next morning.</p>
-      <a href="real-estate-workshop.html" class="about-cta">
+    <div class="service-card sr" style="display:flex;flex-direction:column;">
+      <div class="service-step">90-minute session &middot; Real estate offices</div>
+      <h3 class="service-name" style="font-size:24px;">90-minute real estate workshop</h3>
+      <p class="service-desc" style="flex:1;">Agents practice using Claude for listing remarks, showing follow-ups, transaction timelines, and seller updates. They learn what to review before using the output and leave with a printed guidebook and a workflow they can use the next morning.</p>
+      <a href="real-estate-workshop.html" class="about-cta" style="margin-top:20px;align-self:flex-start;">
         <span>See the real estate workshop</span>
         <span class="arrow">&rarr;</span>
       </a>
