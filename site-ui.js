@@ -54,7 +54,7 @@
   });
 })();
 
-/* Newsletter signup: submit inline instead of navigating to Formspree.
+/* Newsletter signup: submit inline to /api/inquiry instead of reloading the page.
    Without JavaScript the form still posts natively, so signup keeps working. */
 (() => {
   const forms = document.querySelectorAll('form.newsletter-form');
@@ -79,10 +79,12 @@
       status.textContent = '';
 
       try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        payload.source_page = window.location.pathname;
         const response = await fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' }
+          body: JSON.stringify(payload),
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
         });
         if (!response.ok) throw new Error('Submission failed');
         status.className = 'newsletter-status success';
