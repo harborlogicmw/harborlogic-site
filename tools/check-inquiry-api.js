@@ -1,8 +1,14 @@
 'use strict';
 
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
 const handler = require('../api/inquiry');
 const { resetRateLimitForTests } = handler._internals;
+
+function textOf(prop) {
+  return (prop && prop.rich_text && prop.rich_text[0] && prop.rich_text[0].text && prop.rich_text[0].text.content) || '';
+}
 
 let passed = 0;
 let failed = 0;
@@ -94,9 +100,9 @@ function makeReq({ method = 'POST', headers = {}, body = {}, ip = '203.0.113.10'
       assert.strictEqual(res.statusCode, 400);
     });
 
-    console.log('--- all 5 live website lanes map cleanly to Notion ---');
+    console.log('--- all 5 live website lanes map every field cleanly to Notion ---');
 
-    await test('Operations Audit maps Business, Need, Note, and Source Page', async () => {
+    await test('Operations Audit maps all fields (Name, Email, Lane, Organization, Topic, Details, Source Page, Status)', async () => {
       let captured;
       global.fetch = async (url, opts) => {
         captured = { url, headers: opts.headers, payload: JSON.parse(opts.body) };
@@ -110,7 +116,7 @@ function makeReq({ method = 'POST', headers = {}, body = {}, ip = '203.0.113.10'
           name: 'Alex Example',
           email: 'Alex@Example.com',
           business: 'North Shore Hardware',
-          need: 'Operational bottleneck / workflow',
+          need: 'Workflow or report',
           note: 'Too many manual handoffs.',
           source_page: '/index.html?utm=test'
         }
@@ -120,37 +126,89 @@ function makeReq({ method = 'POST', headers = {}, body = {}, ip = '203.0.113.10'
       assert.strictEqual(captured.payload.properties.Name.title[0].text.content, 'Alex Example');
       assert.strictEqual(captured.payload.properties.Email.email, 'alex@example.com');
       assert.strictEqual(captured.payload.properties.Lane.select.name, 'Operations Audit');
-      assert.strictEqual(captured.payload.properties.Organization.rich_text[0].text.content, 'North Shore Hardware');
-      assert.strictEqual(captured.payload.properties.Topic.rich_text[0].text.content, 'Operational bottleneck / workflow');
-      assert.strictEqual(captured.payload.properties.Details.rich_text[0].text.content, 'Too many manual handoffs.');
-      assert.strictEqual(captured.payload.properties['Source Page'].rich_text[0].text.content, '/index.html');
+      assert.strictEqual(textOf(captured.payload.properties.Organization), 'North Shore Hardware');
+      assert.strictEqual(textOf(captured.payload.properties.Topic), 'Workflow or report');
+      assert.strictEqual(textOf(captured.payload.properties.Details), 'Too many manual handoffs.');
+      assert.strictEqual(textOf(captured.payload.properties['Source Page']), '/index.html');
       assert.strictEqual(captured.payload.properties.Status.select.name, 'New');
     });
 
-    await test('Personal & Solo preserves separate lane, help_type, ai_preference, task_description', async () => {
+    await test('Operations Audit falls back to _subject when optional need is blank', async () => {
+      let captured;
+      global.fetch = async (url, opts) => { captured = JSON.parse(opts.body); return { ok: true, status: 200 }; };
+      const res = makeRes();
+      await handler(makeReq({
+        body: {
+          form_lane: 'Operations Audit',
+          _subject: 'Operations Audit request — harborlogic.cc',
+          name: 'Alex Example',
+          email: 'alex@example.com',
+          business: 'North Shore Hardware',
+          need: '',
+          note: '',
+          source_page: '/'
+        }
+      }), res);
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(textOf(captured.properties.Topic), 'Operations Audit request — harborlogic.cc');
+      assert.strictEqual(textOf(captured.properties.Details), '');
+    });
+
+    await test('Personal & Solo maps all fields and writes labeled ai_preference into Details for every choice', async () => {
+      for (const aiChoice of ['Keep it AI-free', "I'm interested in AI", 'Help me decide']) {
+        resetRateLimitForTests();
+        let captured;
+        global.fetch = async (url, opts) => { captured = JSON.parse(opts.body); return { ok: true, status: 200 }; };
+        const res = makeRes();
+        await handler(makeReq({
+          body: {
+            form_lane: 'Personal & Solo',
+            _subject: 'Harbor Logic | One-on-one inquiry - Personal systems',
+            inquiry_lane: 'One-on-one personal or solo',
+            name: 'Sam Example',
+            email: 'sam@example.com',
+            business_or_role: 'Independent designer',
+            help_type: 'Personal systems',
+            ai_preference: aiChoice,
+            task_description: 'Weekly schedule reset',
+            source_page: '/personal-solo'
+          }
+        }), res);
+        assert.strictEqual(res.statusCode, 200);
+        assert.strictEqual(captured.properties.Name.title[0].text.content, 'Sam Example');
+        assert.strictEqual(captured.properties.Email.email, 'sam@example.com');
+        assert.strictEqual(captured.properties.Lane.select.name, 'Personal & Solo');
+        assert.strictEqual(textOf(captured.properties.Organization), 'Independent designer');
+        assert.strictEqual(textOf(captured.properties.Topic), 'Personal systems');
+        assert.strictEqual(textOf(captured.properties.Details), `AI preference: ${aiChoice}\n\nWeekly schedule reset`);
+        assert.strictEqual(textOf(captured.properties['Source Page']), '/personal-solo');
+        assert.strictEqual(captured.properties.Status.select.name, 'New');
+      }
+    });
+
+    await test('Personal & Solo omits AI preference label when ai_preference is blank (explicit AI help type)', async () => {
       let captured;
       global.fetch = async (url, opts) => { captured = JSON.parse(opts.body); return { ok: true, status: 200 }; };
       const res = makeRes();
       await handler(makeReq({
         body: {
           form_lane: 'Personal & Solo',
+          _subject: 'Harbor Logic | One-on-one inquiry - Personal AI setup',
           inquiry_lane: 'One-on-one personal or solo',
           name: 'Sam Example',
           email: 'sam@example.com',
           business_or_role: 'Independent designer',
-          help_type: 'Individual AI education',
-          ai_preference: 'Yes — show me practical AI',
+          help_type: 'Personal AI setup',
           task_description: 'Weekly schedule reset',
           source_page: '/personal-solo'
         }
       }), res);
       assert.strictEqual(res.statusCode, 200);
-      assert.strictEqual(captured.properties.Lane.select.name, 'Personal & Solo');
-      assert.ok(captured.properties.Topic.rich_text[0].text.content.includes('Individual AI education'));
-      assert.strictEqual(captured.properties.Details.rich_text[0].text.content, 'Weekly schedule reset');
+      assert.strictEqual(textOf(captured.properties.Topic), 'Personal AI setup');
+      assert.strictEqual(textOf(captured.properties.Details), 'Weekly schedule reset');
     });
 
-    await test('Workshop Updates maps cleanly', async () => {
+    await test('Workshop Updates maps all fields (Name, Email, Lane, Organization, Topic, Details, Source Page, Status)', async () => {
       let captured;
       global.fetch = async (url, opts) => { captured = JSON.parse(opts.body); return { ok: true, status: 200 }; };
       const res = makeRes();
@@ -165,17 +223,24 @@ function makeReq({ method = 'POST', headers = {}, body = {}, ip = '203.0.113.10'
         }
       }), res);
       assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(captured.properties.Name.title[0].text.content, 'Taylor Example');
+      assert.strictEqual(captured.properties.Email.email, 'taylor@example.com');
       assert.strictEqual(captured.properties.Lane.select.name, 'Workshop Updates');
-      assert.strictEqual(captured.properties.Organization.rich_text[0].text.content, 'Harbor Books');
+      assert.strictEqual(textOf(captured.properties.Organization), 'Harbor Books');
+      assert.strictEqual(textOf(captured.properties.Topic), 'Workshop #1 Updates');
+      assert.strictEqual(textOf(captured.properties.Details), '');
+      assert.strictEqual(textOf(captured.properties['Source Page']), '/workshops');
+      assert.strictEqual(captured.properties.Status.select.name, 'New');
     });
 
-    await test('Real Estate Workshop maps brokerage and agent count', async () => {
+    await test('Real Estate Workshop maps all fields (Name, Email, Lane, Organization, Topic, Details, Source Page, Status)', async () => {
       let captured;
       global.fetch = async (url, opts) => { captured = JSON.parse(opts.body); return { ok: true, status: 200 }; };
       const res = makeRes();
       await handler(makeReq({
         body: {
           form_lane: 'Real Estate Workshop',
+          _subject: 'Real Estate Workshop inquiry — harborlogic.cc',
           name: 'Jordan Example',
           email: 'jordan@example.com',
           brokerage: 'Bayview Realty',
@@ -185,12 +250,38 @@ function makeReq({ method = 'POST', headers = {}, body = {}, ip = '203.0.113.10'
         }
       }), res);
       assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(captured.properties.Name.title[0].text.content, 'Jordan Example');
+      assert.strictEqual(captured.properties.Email.email, 'jordan@example.com');
       assert.strictEqual(captured.properties.Lane.select.name, 'Real Estate Workshop');
-      assert.strictEqual(captured.properties.Organization.rich_text[0].text.content, 'Bayview Realty');
-      assert.strictEqual(captured.properties.Topic.rich_text[0].text.content, 'Agents: 12');
+      assert.strictEqual(textOf(captured.properties.Organization), 'Bayview Realty');
+      assert.strictEqual(textOf(captured.properties.Topic), 'Agents: 12');
+      assert.strictEqual(textOf(captured.properties.Details), 'Listing prep and follow-ups');
+      assert.strictEqual(textOf(captured.properties['Source Page']), '/real-estate-workshop');
+      assert.strictEqual(captured.properties.Status.select.name, 'New');
     });
 
-    await test('Newsletter accepts email-only signup and uses email as title', async () => {
+    await test('Real Estate Workshop falls back to _subject when optional agents is blank', async () => {
+      let captured;
+      global.fetch = async (url, opts) => { captured = JSON.parse(opts.body); return { ok: true, status: 200 }; };
+      const res = makeRes();
+      await handler(makeReq({
+        body: {
+          form_lane: 'Real Estate Workshop',
+          _subject: 'Real Estate Workshop inquiry — harborlogic.cc',
+          name: 'Jordan Example',
+          email: 'jordan@example.com',
+          brokerage: 'Bayview Realty',
+          agents: '',
+          note: '',
+          source_page: '/real-estate-workshop'
+        }
+      }), res);
+      assert.strictEqual(res.statusCode, 200);
+      assert.strictEqual(textOf(captured.properties.Topic), 'Real Estate Workshop inquiry — harborlogic.cc');
+      assert.strictEqual(textOf(captured.properties.Details), '');
+    });
+
+    await test('Newsletter maps all fields (email-only signup uses email as Name)', async () => {
       let captured;
       global.fetch = async (url, opts) => { captured = JSON.parse(opts.body); return { ok: true, status: 200 }; };
       const res = makeRes();
@@ -203,8 +294,42 @@ function makeReq({ method = 'POST', headers = {}, body = {}, ip = '203.0.113.10'
         }
       }), res);
       assert.strictEqual(res.statusCode, 200);
-      assert.strictEqual(captured.properties.Lane.select.name, 'Newsletter');
       assert.strictEqual(captured.properties.Name.title[0].text.content, 'reader@example.com');
+      assert.strictEqual(captured.properties.Email.email, 'reader@example.com');
+      assert.strictEqual(captured.properties.Lane.select.name, 'Newsletter');
+      assert.strictEqual(textOf(captured.properties.Organization), '');
+      assert.strictEqual(textOf(captured.properties.Topic), 'Newsletter signup — harborlogic.cc');
+      assert.strictEqual(textOf(captured.properties.Details), '');
+      assert.strictEqual(textOf(captured.properties['Source Page']), '/blog/your-first-15-minutes-with-ai.html');
+      assert.strictEqual(captured.properties.Status.select.name, 'New');
+    });
+
+    await test('HTML audit: every field across all 5 live forms is handled by api/inquiry.js', async () => {
+      const repoRoot = path.resolve(__dirname, '..');
+      const handledFields = new Set([
+        'form_lane', '_subject', 'inquiry_lane', '_gotcha',
+        'name', 'email', 'business', 'business_or_role', 'brokerage',
+        'need', 'help_type', 'ai_preference', 'agents',
+        'note', 'task_description'
+      ]);
+      const formFiles = [
+        'index.html',
+        'personal-solo.html',
+        'workshops.html',
+        'real-estate-workshop.html',
+        'blog/index.html',
+        'blog/_template.html'
+      ];
+      for (const rel of formFiles) {
+        const html = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
+        const forms = html.match(/<form[\s\S]*?<\/form>/gi) || [];
+        assert.ok(forms.length > 0, `Expected at least one form in ${rel}`);
+        for (const formHtml of forms) {
+          for (const m of formHtml.matchAll(/\bname="([^"]+)"/g)) {
+            assert.ok(handledFields.has(m[1]), `Unhandled form field "${m[1]}" in ${rel}`);
+          }
+        }
+      }
     });
 
     console.log('--- no-JS fallback, error handling, status mode, rate limiting ---');

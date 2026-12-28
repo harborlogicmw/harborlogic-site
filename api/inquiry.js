@@ -134,14 +134,12 @@ function sanitizeSourcePath(rawSource, referer) {
 function buildTopic(lane, fields) {
   const parts = [];
   const helpType = trimAndCap(fields.help_type, 120);
-  const aiPref = trimAndCap(fields.ai_preference, 120);
   const need = trimAndCap(fields.need, 120);
   const agents = trimAndCap(fields.agents, 60);
   const aiExp = trimAndCap(fields.ai_experience, 80);
   const workshopName = trimAndCap(fields.workshop_name, 140);
 
   if (helpType) parts.push(helpType);
-  if (aiPref) parts.push(`AI preference: ${aiPref}`);
   if (need) parts.push(need);
   if (agents) parts.push(`Agents: ${agents}`);
   if (aiExp) parts.push(`AI experience: ${aiExp}`);
@@ -157,14 +155,16 @@ function buildTopic(lane, fields) {
 
 function buildDetails(fields) {
   const chunks = [];
-  const note = trimAndCap(fields.note, 1800);
-  const taskDesc = trimAndCap(fields.task_description, 1800);
+  const aiPref = trimAndCap(fields.ai_preference, 120);
+  const note = trimAndCap(fields.note, 1750);
+  const taskDesc = trimAndCap(fields.task_description, 1750);
   const recurringTask = trimAndCap(fields.recurring_task, 1000);
   const workshopGoal = trimAndCap(fields.workshop_goal, 800);
   const role = trimAndCap(fields.role, 120);
   const industry = trimAndCap(fields.industry, 120);
   const wantsFollowup = trimAndCap(fields.wants_followup, 40);
 
+  if (aiPref) chunks.push(`AI preference: ${aiPref}`);
   if (note) chunks.push(note);
   if (taskDesc) chunks.push(taskDesc);
   if (recurringTask) chunks.push(`Recurring task: ${recurringTask}`);
