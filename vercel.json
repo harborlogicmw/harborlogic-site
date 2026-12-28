@@ -63,6 +63,16 @@
       "source": "/personal-ai-help.html",
       "destination": "/personal-solo.html",
       "permanent": true
+    },
+    {
+      "source": "/learning",
+      "destination": "/workshops",
+      "permanent": false
+    },
+    {
+      "source": "/consulting",
+      "destination": "/services",
+      "permanent": false
     }
   ]
 }
